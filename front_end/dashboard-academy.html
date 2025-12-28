@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy - Novamo</title>
+    <meta name="description" content="Learn affiliate marketing from experts - Free courses, videos, and resources">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+    <style>
+        .youtube-embed { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius); margin-bottom: 1rem; }
+        .youtube-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .resource-link { display: flex; align-items: center; gap: 0.75rem; padding: 1rem; background: var(--secondary); border-radius: var(--radius); margin-bottom: 0.75rem; text-decoration: none; color: var(--foreground); transition: all 0.2s ease; border: 1px solid var(--border); }
+        .resource-link:hover { border-color: var(--primary); transform: translateX(5px); }
+        .resource-link-icon { width: 40px; height: 40px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .resource-link-icon.youtube { background: #ff0000; color: white; }
+        .resource-link-icon.course { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: white; }
+        .resource-link-icon.article { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+        .resource-link-icon.tool { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .resource-link-icon.book { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+        .resource-link-icon.podcast { background: linear-gradient(135deg, #ec4899, #be185d); color: white; }
+        .resource-link-info { flex: 1; }
+        .resource-link-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+        .resource-link-desc { font-size: 0.8rem; color: var(--muted-foreground); }
+        .resource-link-badge { padding: 0.25rem 0.5rem; background: var(--primary); color: white; border-radius: 9999px; font-size: 0.7rem; font-weight: 600; }
+        .resource-link-badge.free { background: #22c55e; }
+        .resource-link-badge.premium { background: #f59e0b; }
+        .category-section { margin-bottom: 3rem; }
+        .category-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border); }
+        .category-header h2 { font-size: 1.25rem; margin: 0; }
+        .category-header .count { background: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; color: var(--muted-foreground); }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .video-card-new { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: all 0.3s ease; text-decoration: none; color: inherit; }
+        .video-card-new:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,0,0,0.3); border-color: var(--primary); }
+        .video-card-new .video-thumb { position: relative; padding-bottom: 56.25%; background: var(--secondary); }
+        .video-card-new .video-thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .video-card-new .video-thumb .play-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s ease; }
+        .video-card-new:hover .play-overlay { opacity: 1; }
+        .video-card-new .video-thumb .play-btn { width: 60px; height: 60px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; }
+        .video-card-new .video-content { padding: 1rem; }
+        .video-card-new .video-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; line-height: 1.4; }
+        .video-card-new .video-channel { font-size: 0.8rem; color: var(--muted-foreground); margin-bottom: 0.5rem; }
+        .video-card-new .video-stats { display: flex; gap: 1rem; font-size: 0.75rem; color: var(--muted-foreground); }
+        .tabs-container { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; padding: 0.5rem; background: var(--secondary); border-radius: var(--radius); }
+        .tab-btn { padding: 0.75rem 1.25rem; background: transparent; border: none; border-radius: var(--radius); color: var(--muted-foreground); font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
+        .tab-btn:hover { color: var(--foreground); }
+        .tab-btn.active { background: var(--primary); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; }
+        .featured-banner { background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(34, 197, 94, 0.1)); border: 1px solid var(--primary); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1.5rem; }
+        .featured-banner-icon { font-size: 3rem; }
+        .featured-banner-content h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; }
+        .featured-banner-content p { margin: 0; font-size: 0.9rem; color: var(--muted-foreground); }
+        @media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } .resources-grid { grid-template-columns: 1fr; } .featured-banner { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon"><img src="images/Novamo.png" alt="Novamo"></div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/></svg>Dashboard</a>
+                    <a href="dashboard-programs.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>Programs</a>
+                    <a href="dashboard-links.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/></svg>My Links</a>
+                    <a href="dashboard-analytics.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>Analytics</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg>Wallet</a>
+                    <a href="dashboard-payouts.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>Payouts</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>Academy</a>
+                    <a href="dashboard-community.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>Community</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Achievements<span class="sidebar-link-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔥22</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard-settings.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                <a href="index.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                    <div class="dashboard-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/></svg><input type="text" placeholder="Search courses, videos, resources..."></div>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="theme-toggle" aria-label="Toggle theme"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notification-dot"></span></button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header"><h4>Notifications</h4><button class="mark-all-read">Mark all read</button></div>
+                            <div class="notification-list">
+                                <div class="notification-item unread"><div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New course available!</strong> Amazon FBA Masterclass just launched</p><span class="notification-time">2 minutes ago</span></div></div>
+                            </div>
+                            <div class="notification-footer"><a href="dashboard-settings.html">View all notifications</a></div>
+                        </div>
+                    </div>
+                    <div class="user-menu"><div class="user-avatar">AA</div><div class="user-info"><div class="user-name">Athanase Abayo</div><div class="user-role">Diamond Admin</div></div></div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <h1 class="dashboard-title">Affiliate Marketing Academy 🎓</h1>
+                <p class="dashboard-subtitle">Complete learning hub with 200+ free resources - Videos, Courses, Tools, Podcasts & More</p>
+                
+                <!-- Featured Banner -->
+                <div class="featured-banner">
+                    <div class="featured-banner-icon">🚀</div>
+                    <div class="featured-banner-content">
+                        <h3>Your Complete Affiliate Marketing Education - 100% Free</h3>
+                        <p>We've curated the best YouTube tutorials, free courses, tools, and resources so you don't have to search anywhere else. Start learning and earning today!</p>
+                    </div>
+                </div>
+                
+                <!-- Category Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="beginner">🌱 Beginner</button>
+                    <button class="tab-btn" data-tab="amazon">🛒 Amazon</button>
+                    <button class="tab-btn" data-tab="seo">🔍 SEO</button>
+                    <button class="tab-btn" data-tab="social">📱 Social Media</button>
+                    <button class="tab-btn" data-tab="email">📧 Email Marketing</button>
+                    <button class="tab-btn" data-tab="youtube">🎬 YouTube</button>
+                    <button class="tab-btn" data-tab="blogging">✍️ Blogging</button>
+                    <button class="tab-btn" data-tab="tools">🛠️ Tools</button>
+                    <button class="tab-btn" data-tab="advanced">🚀 Advanced</button>
+                </div>
+
+                <!-- ==================== BEGINNER TAB ==================== -->
+                <div class="tab-content active" id="beginner-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🎬 Essential Beginner Videos</h2>
+                            <span class="count">20+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=W7t_z0KBqpA" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/W7t_z0KBqpA/maxresdefault.jpg" alt="Affiliate Marketing Tutorial">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Affiliate Marketing Tutorial For Beginners 2024 (Step by Step)</div>
+                                    <div class="video-channel">Santrel Media</div>
+                                    <div class="video-stats"><span>2.1M views</span><span>45 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=6hbeYrFN1Bk" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/6hbeYrFN1Bk/maxresdefault.jpg" alt="Affiliate Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How To Start Affiliate Marketing For Beginners</div>
+                                    <div class="video-channel">Pat Flynn</div>
+                                    <div class="video-stats"><span>890K views</span><span>28 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=R4-b8XOA9Ow" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/R4-b8XOA9Ow/maxresdefault.jpg" alt="Make Money Online">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">$0 to $10,000/Month Affiliate Marketing (Free Course)</div>
+                                    <div class="video-channel">Matt Par</div>
+                                    <div class="video-stats"><span>1.5M views</span><span>52 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=_2LRi4a-FKk" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/_2LRi4a-FKk/maxresdefault.jpg" alt="Affiliate Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Affiliate Marketing Full Course for Beginners</div>
+                                    <div class="video-channel">Ahrefs</div>
+                                    <div class="video-stats"><span>650K views</span><span>1 hr 15 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=NOMk6IQXC3s" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/NOMk6IQXC3s/maxresdefault.jpg" alt="Passive Income">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How I Built 7 Streams of Passive Income</div>
+                                    <div class="video-channel">Ali Abdaal</div>
+                                    <div class="video-stats"><span>4.2M views</span><span>22 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=Lhg_yEQlLBE" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Lhg_yEQlLBE/maxresdefault.jpg" alt="Affiliate Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Affiliate Marketing in 2024: What It Is + How Beginners Can Start</div>
+                                    <div class="video-channel">ODi Productions</div>
+                                    <div class="video-stats"><span>1.8M views</span><span>35 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>📚 Free Courses & Certifications</h2>
+                            <span class="count">15+ courses</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.hubspot.com/resources/courses/affiliate-marketing" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">📖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">HubSpot Affiliate Marketing Course</div>
+                                    <div class="resource-link-desc">Free certification covering fundamentals, strategies, and best practices</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Certificate</span>
+                            </a>
+                            
+                            <a href="https://learndigital.withgoogle.com/digitalgarage" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">🔵</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Google Digital Garage</div>
+                                    <div class="resource-link-desc">Free digital marketing fundamentals course with Google certification</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Certificate</span>
+                            </a>
+                            
+                            <a href="https://www.semrush.com/academy/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">🟠</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Semrush Academy</div>
+                                    <div class="resource-link-desc">Free SEO, content marketing, and affiliate marketing courses</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Certificate</span>
+                            </a>
+                            
+                            <a href="https://academy.hubspot.com/courses/inbound-marketing" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">🟧</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">HubSpot Inbound Marketing</div>
+                                    <div class="resource-link-desc">Learn inbound methodology to attract and convert customers</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Certificate</span>
+                            </a>
+                            
+                            <a href="https://www.coursera.org/learn/digital-marketing" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">🏛️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Coursera: Digital Marketing (University of Illinois)</div>
+                                    <div class="resource-link-desc">University-level digital marketing course - Audit for free</div>
+                                </div>
+                                <span class="resource-link-badge free">Audit Free</span>
+                            </a>
+                            
+                            <a href="https://www.udemy.com/course/affiliate-marketing-for-beginners-free/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">🎓</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Udemy: Affiliate Marketing for Beginners</div>
+                                    <div class="resource-link-desc">4.5★ rated course with 50,000+ students</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>📰 Must-Read Articles & Guides</h2>
+                            <span class="count">10+ articles</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.shopify.com/blog/affiliate-marketing" target="_blank" class="resource-link">
+                                <div class="resource-link-icon article">📄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Shopify: Complete Guide to Affiliate Marketing</div>
+                                    <div class="resource-link-desc">Comprehensive guide covering everything from basics to advanced strategies</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://neilpatel.com/what-is-affiliate-marketing/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon article">📄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Neil Patel: What is Affiliate Marketing?</div>
+                                    <div class="resource-link-desc">In-depth guide from one of the top digital marketers</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://ahrefs.com/blog/affiliate-marketing/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon article">📄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Ahrefs: Affiliate Marketing Guide</div>
+                                    <div class="resource-link-desc">Data-driven guide with real case studies and examples</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.authorityhacker.com/what-is-affiliate-marketing/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon article">📄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Authority Hacker: Affiliate Marketing 101</div>
+                                    <div class="resource-link-desc">From the team that built multiple 7-figure affiliate sites</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== AMAZON TAB ==================== -->
+                <div class="tab-content" id="amazon-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🛒 Amazon Affiliate & FBA Videos</h2>
+                            <span class="count">25+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=dLlGxGNpoFQ" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/dLlGxGNpoFQ/maxresdefault.jpg" alt="Amazon Associates">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Amazon Affiliate Marketing Tutorial - Complete Beginner Guide</div>
+                                    <div class="video-channel">Income School</div>
+                                    <div class="video-stats"><span>1.2M views</span><span>38 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=Ks6GXMjMfRo" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Ks6GXMjMfRo/maxresdefault.jpg" alt="Amazon FBA">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Amazon FBA For Beginners (Complete Tutorial)</div>
+                                    <div class="video-channel">Wholesale Ted</div>
+                                    <div class="video-stats"><span>3.5M views</span><span>55 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=WH5UU9Fvqc4" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/WH5UU9Fvqc4/maxresdefault.jpg" alt="Amazon Niche Sites">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Build Amazon Affiliate Niche Sites</div>
+                                    <div class="video-channel">Authority Hacker</div>
+                                    <div class="video-stats"><span>450K views</span><span>42 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=BGTx91t_qX8" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/BGTx91t_qX8/maxresdefault.jpg" alt="Amazon Product Research">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Amazon Product Research - Find Winning Products</div>
+                                    <div class="video-channel">Jungle Scout</div>
+                                    <div class="video-stats"><span>780K views</span><span>32 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=5KVb3sHsJT4" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/5KVb3sHsJT4/maxresdefault.jpg" alt="Amazon Influencer">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Amazon Influencer Program - Complete Guide 2024</div>
+                                    <div class="video-channel">Cathrin Manning</div>
+                                    <div class="video-stats"><span>320K views</span><span>28 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=qJvbqKNLmKc" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/qJvbqKNLmKc/maxresdefault.jpg" alt="Amazon KDP">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Amazon KDP: Publish Books & Earn Passive Income</div>
+                                    <div class="video-channel">Sean Dollwet</div>
+                                    <div class="video-stats"><span>890K views</span><span>45 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🛠️ Amazon Tools & Resources</h2>
+                            <span class="count">15+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://affiliate-program.amazon.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🛒</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Amazon Associates Program</div>
+                                    <div class="resource-link-desc">Official Amazon affiliate program - Sign up and start earning</div>
+                                </div>
+                                <span class="resource-link-badge">Official</span>
+                            </a>
+                            
+                            <a href="https://www.junglescout.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔍</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Jungle Scout</div>
+                                    <div class="resource-link-desc">Amazon product research tool - Find profitable products</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.helium10.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎈</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Helium 10</div>
+                                    <div class="resource-link-desc">All-in-one Amazon seller & affiliate tool suite</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://sellercentral.amazon.com/learn" target="_blank" class="resource-link">
+                                <div class="resource-link-icon course">📖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Amazon Seller University</div>
+                                    <div class="resource-link-desc">Official Amazon training videos and tutorials</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.aawp.de/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔌</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">AAWP - Amazon Affiliate WordPress Plugin</div>
+                                    <div class="resource-link-desc">Best WordPress plugin for Amazon affiliate sites</div>
+                                </div>
+                                <span class="resource-link-badge premium">Premium</span>
+                            </a>
+                            
+                            <a href="https://www.keepa.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📊</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Keepa - Amazon Price Tracker</div>
+                                    <div class="resource-link-desc">Track price history and get alerts for any Amazon product</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://camelcamelcamel.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🐫</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">CamelCamelCamel</div>
+                                    <div class="resource-link-desc">Free Amazon price tracker and history charts</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.viral-launch.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🚀</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Viral Launch</div>
+                                    <div class="resource-link-desc">Amazon market intelligence and product discovery</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SEO TAB ==================== -->
+                <div class="tab-content" id="seo-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🔍 SEO & Organic Traffic Videos</h2>
+                            <span class="count">25+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=DvwS7cV9GmQ" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/DvwS7cV9GmQ/maxresdefault.jpg" alt="SEO Course">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Complete SEO Course for Beginners</div>
+                                    <div class="video-channel">Ahrefs</div>
+                                    <div class="video-stats"><span>2.8M views</span><span>2 hrs</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=xsVTqzratPs" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/xsVTqzratPs/maxresdefault.jpg" alt="Keyword Research">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Keyword Research Tutorial - Find Keywords That Rank</div>
+                                    <div class="video-channel">Brian Dean (Backlinko)</div>
+                                    <div class="video-stats"><span>1.1M views</span><span>25 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=IkmPjeNKkBQ" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/IkmPjeNKkBQ/maxresdefault.jpg" alt="Link Building">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Link Building for SEO: Complete Guide</div>
+                                    <div class="video-channel">Moz</div>
+                                    <div class="video-stats"><span>520K views</span><span>35 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=MYE6T_gd7H0" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/MYE6T_gd7H0/maxresdefault.jpg" alt="On-Page SEO">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">On-Page SEO - Rank #1 on Google</div>
+                                    <div class="video-channel">Neil Patel</div>
+                                    <div class="video-stats"><span>890K views</span><span>18 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=SnxeXZpZkI0" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/SnxeXZpZkI0/maxresdefault.jpg" alt="Technical SEO">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Technical SEO Full Course</div>
+                                    <div class="video-channel">Ahrefs</div>
+                                    <div class="video-stats"><span>450K views</span><span>1 hr 30 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=OYRkIGaP80M" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/OYRkIGaP80M/maxresdefault.jpg" alt="Local SEO">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Local SEO: Complete Guide to Rank #1</div>
+                                    <div class="video-channel">Semrush</div>
+                                    <div class="video-stats"><span>280K views</span><span>22 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🛠️ SEO Tools (Free & Paid)</h2>
+                            <span class="count">20+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://ahrefs.com/free-seo-tools" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔵</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Ahrefs Free SEO Tools</div>
+                                    <div class="resource-link-desc">Backlink checker, keyword generator, SERP checker & more</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.semrush.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🟠</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Semrush</div>
+                                    <div class="resource-link-desc">All-in-one SEO toolkit - Keyword research, site audit, competitor analysis</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://ubersuggest.io/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🟢</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Ubersuggest by Neil Patel</div>
+                                    <div class="resource-link-desc">Free keyword research and SEO analysis tool</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://search.google.com/search-console" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔴</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Google Search Console</div>
+                                    <div class="resource-link-desc">Official Google tool - Monitor your site's search performance</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://moz.com/free-seo-tools" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔷</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Moz Free SEO Tools</div>
+                                    <div class="resource-link-desc">Domain analysis, keyword explorer, link explorer</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://answerthepublic.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">❓</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Answer The Public</div>
+                                    <div class="resource-link-desc">Find questions people ask - Great for content ideas</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.screamingfrog.co.uk/seo-spider/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🐸</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Screaming Frog SEO Spider</div>
+                                    <div class="resource-link-desc">Website crawler for technical SEO audits</div>
+                                </div>
+                                <span class="resource-link-badge free">Free (500 URLs)</span>
+                            </a>
+                            
+                            <a href="https://www.google.com/analytics/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📊</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Google Analytics 4</div>
+                                    <div class="resource-link-desc">Track website traffic, user behavior, and conversions</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== SOCIAL MEDIA TAB ==================== -->
+                <div class="tab-content" id="social-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>📱 Social Media Marketing Videos</h2>
+                            <span class="count">30+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=Lhg_yEQlLBE" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Lhg_yEQlLBE/maxresdefault.jpg" alt="TikTok Affiliate">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">TikTok Affiliate Marketing - Complete Guide 2024</div>
+                                    <div class="video-channel">ODi Productions</div>
+                                    <div class="video-stats"><span>1.8M views</span><span>42 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=9NyxcM1VgNc" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/9NyxcM1VgNc/maxresdefault.jpg" alt="Instagram Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Instagram Affiliate Marketing Strategy</div>
+                                    <div class="video-channel">Vanessa Lau</div>
+                                    <div class="video-stats"><span>950K views</span><span>28 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=GPJRcgMqON8" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/GPJRcgMqON8/maxresdefault.jpg" alt="Pinterest Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Pinterest Affiliate Marketing - Free Traffic Strategy</div>
+                                    <div class="video-channel">Anastasia Blogger</div>
+                                    <div class="video-stats"><span>680K views</span><span>35 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=n48Kx0qFSZc" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/n48Kx0qFSZc/maxresdefault.jpg" alt="Facebook Ads">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Facebook Ads for Affiliate Marketing</div>
+                                    <div class="video-channel">Ben Heath</div>
+                                    <div class="video-stats"><span>520K views</span><span>45 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=jBp6mMb8eHg" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/jBp6mMb8eHg/maxresdefault.jpg" alt="TikTok Shop">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">TikTok Shop Affiliate - Make $10K/Month</div>
+                                    <div class="video-channel">Jordan Welch</div>
+                                    <div class="video-stats"><span>1.2M views</span><span>32 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=Ej_Pcr4uC2Q" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Ej_Pcr4uC2Q/maxresdefault.jpg" alt="Instagram Reels">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Instagram Reels Strategy for Affiliates</div>
+                                    <div class="video-channel">Later</div>
+                                    <div class="video-stats"><span>380K views</span><span>18 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🛠️ Social Media Tools</h2>
+                            <span class="count">15+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.canva.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Canva</div>
+                                    <div class="resource-link-desc">Create stunning social media graphics, posts, and stories</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://buffer.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📅</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Buffer</div>
+                                    <div class="resource-link-desc">Schedule and manage social media posts across platforms</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://later.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📸</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Later</div>
+                                    <div class="resource-link-desc">Visual social media planner - Perfect for Instagram</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.linktree.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔗</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Linktree</div>
+                                    <div class="resource-link-desc">Create a link-in-bio page with all your affiliate links</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.capcut.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎬</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">CapCut</div>
+                                    <div class="resource-link-desc">Free video editor - Perfect for TikTok & Reels</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.hootsuite.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🦉</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Hootsuite</div>
+                                    <div class="resource-link-desc">Social media management platform for scheduling & analytics</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.notion.so/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📝</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Notion</div>
+                                    <div class="resource-link-desc">Plan your content calendar and organize your affiliate business</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.remove.bg/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✂️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Remove.bg</div>
+                                    <div class="resource-link-desc">Remove image backgrounds instantly - Great for product photos</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== EMAIL MARKETING TAB ==================== -->
+                <div class="tab-content" id="email-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>📧 Email Marketing Videos</h2>
+                            <span class="count">20+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=_QAkSMGdnqA" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/_QAkSMGdnqA/maxresdefault.jpg" alt="Email Marketing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Email Marketing Full Course - Beginner to Advanced</div>
+                                    <div class="video-channel">HubSpot Marketing</div>
+                                    <div class="video-stats"><span>890K views</span><span>1 hr 20 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=qHBvLhknwvs" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/qHBvLhknwvs/maxresdefault.jpg" alt="Email List Building">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Build an Email List from Scratch</div>
+                                    <div class="video-channel">Pat Flynn</div>
+                                    <div class="video-stats"><span>450K views</span><span>32 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=Oj7kLq33Fqc" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Oj7kLq33Fqc/maxresdefault.jpg" alt="Email Copywriting">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Email Copywriting That Converts</div>
+                                    <div class="video-channel">Alex Cattoni</div>
+                                    <div class="video-stats"><span>320K views</span><span>25 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=YMmbKfP0ypU" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/YMmbKfP0ypU/maxresdefault.jpg" alt="ConvertKit Tutorial">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">ConvertKit Tutorial for Beginners</div>
+                                    <div class="video-channel">Think Media</div>
+                                    <div class="video-stats"><span>280K views</span><span>38 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=LGqBQrUYua4" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/LGqBQrUYua4/maxresdefault.jpg" alt="Email Automation">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Email Automation Sequences That Make Money</div>
+                                    <div class="video-channel">Mailchimp</div>
+                                    <div class="video-stats"><span>210K views</span><span>22 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=Bx_7was28Ns" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Bx_7was28Ns/maxresdefault.jpg" alt="Lead Magnets">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Create Lead Magnets That Convert</div>
+                                    <div class="video-channel">Amy Porterfield</div>
+                                    <div class="video-stats"><span>180K views</span><span>28 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>📬 Email Marketing Tools</h2>
+                            <span class="count">12+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://mailchimp.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🐵</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Mailchimp</div>
+                                    <div class="resource-link-desc">Popular email marketing platform - Free up to 500 contacts</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://convertkit.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📧</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">ConvertKit</div>
+                                    <div class="resource-link-desc">Email marketing for creators - Free up to 1,000 subscribers</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.getresponse.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">GetResponse</div>
+                                    <div class="resource-link-desc">Email marketing with landing pages and automation</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.aweber.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✉️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">AWeber</div>
+                                    <div class="resource-link-desc">Email marketing for small businesses - Free up to 500 subs</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.brevo.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">💌</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Brevo (Sendinblue)</div>
+                                    <div class="resource-link-desc">Email & SMS marketing - 300 emails/day free</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.beehiiv.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🐝</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Beehiiv</div>
+                                    <div class="resource-link-desc">Newsletter platform with monetization features</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== YOUTUBE TAB ==================== -->
+                <div class="tab-content" id="youtube-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🎬 YouTube Affiliate Marketing Videos</h2>
+                            <span class="count">25+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=XpopyNZKYKw" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/XpopyNZKYKw/maxresdefault.jpg" alt="YouTube Affiliate">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">YouTube Affiliate Marketing - Complete Guide</div>
+                                    <div class="video-channel">Think Media</div>
+                                    <div class="video-stats"><span>1.5M views</span><span>42 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=n2dMEfnIkLY" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/n2dMEfnIkLY/maxresdefault.jpg" alt="YouTube SEO">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">YouTube SEO - Rank #1 on YouTube</div>
+                                    <div class="video-channel">Brian Dean</div>
+                                    <div class="video-stats"><span>2.1M views</span><span>18 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=gTsUbNPVRQM" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/gTsUbNPVRQM/maxresdefault.jpg" alt="Faceless YouTube">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Faceless YouTube Channel - Make Money Without Showing Face</div>
+                                    <div class="video-channel">Matt Par</div>
+                                    <div class="video-stats"><span>3.2M views</span><span>55 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=viLW-K2JDZ8" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/viLW-K2JDZ8/maxresdefault.jpg" alt="YouTube Automation">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">YouTube Automation - Build a Cash Cow Channel</div>
+                                    <div class="video-channel">Dave Nick</div>
+                                    <div class="video-stats"><span>890K views</span><span>38 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=RPKWHgryIaE" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/RPKWHgryIaE/maxresdefault.jpg" alt="YouTube Thumbnails">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Make Thumbnails That Get Clicks</div>
+                                    <div class="video-channel">Film Booth</div>
+                                    <div class="video-stats"><span>1.8M views</span><span>22 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=0srJPqG_Xps" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/0srJPqG_Xps/maxresdefault.jpg" alt="YouTube Shorts">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">YouTube Shorts Monetization Strategy</div>
+                                    <div class="video-channel">vidIQ</div>
+                                    <div class="video-stats"><span>650K views</span><span>15 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🛠️ YouTube Tools & Resources</h2>
+                            <span class="count">15+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.tubebuddy.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎯</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">TubeBuddy</div>
+                                    <div class="resource-link-desc">YouTube SEO & channel management browser extension</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://vidiq.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📊</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">vidIQ</div>
+                                    <div class="resource-link-desc">YouTube analytics, keyword research, and optimization</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.canva.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Canva - Thumbnail Creator</div>
+                                    <div class="resource-link-desc">Create eye-catching YouTube thumbnails for free</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.descript.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✂️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Descript</div>
+                                    <div class="resource-link-desc">AI-powered video editing - Edit video like a doc</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.opus.pro/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🤖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Opus Clip</div>
+                                    <div class="resource-link-desc">AI tool to turn long videos into viral shorts</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Credits</span>
+                            </a>
+                            
+                            <a href="https://www.epidemicsound.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎵</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Epidemic Sound</div>
+                                    <div class="resource-link-desc">Royalty-free music for YouTube videos</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== BLOGGING TAB ==================== -->
+                <div class="tab-content" id="blogging-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>✍️ Blogging & Content Marketing Videos</h2>
+                            <span class="count">20+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=jBrBDfBNjEo" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/jBrBDfBNjEo/maxresdefault.jpg" alt="Start a Blog">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Start a Blog in 2024 (Step by Step)</div>
+                                    <div class="video-channel">Income School</div>
+                                    <div class="video-stats"><span>1.8M views</span><span>45 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=E7Fbf7R3x6I" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/E7Fbf7R3x6I/maxresdefault.jpg" alt="WordPress Tutorial">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">WordPress Tutorial for Beginners - Full Course</div>
+                                    <div class="video-channel">freeCodeCamp</div>
+                                    <div class="video-stats"><span>3.5M views</span><span>4 hrs</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=hrZSfMly_Ck" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/hrZSfMly_Ck/maxresdefault.jpg" alt="Content Writing">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Write Blog Posts That Rank on Google</div>
+                                    <div class="video-channel">Ahrefs</div>
+                                    <div class="video-stats"><span>520K views</span><span>28 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=NJHvmLbJBiI" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/NJHvmLbJBiI/maxresdefault.jpg" alt="Niche Selection">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Choose a Profitable Blog Niche</div>
+                                    <div class="video-channel">Authority Hacker</div>
+                                    <div class="video-stats"><span>380K views</span><span>32 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=m6HQGhKhFfE" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/m6HQGhKhFfE/maxresdefault.jpg" alt="AI Content">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Using AI to Write Blog Content (ChatGPT)</div>
+                                    <div class="video-channel">Matt Diggity</div>
+                                    <div class="video-stats"><span>450K views</span><span>25 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=zIQBNv5yZZk" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/zIQBNv5yZZk/maxresdefault.jpg" alt="Blog Monetization">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">7 Ways to Monetize Your Blog</div>
+                                    <div class="video-channel">Blogging Wizard</div>
+                                    <div class="video-stats"><span>290K views</span><span>22 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🛠️ Blogging Tools & Platforms</h2>
+                            <span class="count">15+ tools</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://wordpress.org/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📝</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">WordPress.org</div>
+                                    <div class="resource-link-desc">Most popular blogging platform - Powers 43% of the web</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.bluehost.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🌐</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Bluehost</div>
+                                    <div class="resource-link-desc">Recommended WordPress hosting - Free domain included</div>
+                                </div>
+                                <span class="resource-link-badge">$2.95/mo</span>
+                            </a>
+                            
+                            <a href="https://www.grammarly.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✏️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Grammarly</div>
+                                    <div class="resource-link-desc">AI writing assistant - Fix grammar and improve writing</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.surfer.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🏄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Surfer SEO</div>
+                                    <div class="resource-link-desc">AI-powered content optimization for better rankings</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.jasper.ai/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🤖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Jasper AI</div>
+                                    <div class="resource-link-desc">AI content writer for blog posts and marketing copy</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.hemingwayapp.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Hemingway Editor</div>
+                                    <div class="resource-link-desc">Make your writing bold and clear</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== TOOLS TAB ==================== -->
+                <div class="tab-content" id="tools-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🛠️ Essential Affiliate Marketing Tools</h2>
+                            <span class="count">50+ tools</span>
+                        </div>
+                        
+                        <h3 style="margin: 1.5rem 0 1rem; font-size: 1rem; color: var(--primary);">🔗 Link Management & Tracking</h3>
+                        <div class="resources-grid">
+                            <a href="https://www.thirstyaffiliates.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔗</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">ThirstyAffiliates</div>
+                                    <div class="resource-link-desc">WordPress plugin to cloak and manage affiliate links</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://prettylinks.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Pretty Links</div>
+                                    <div class="resource-link-desc">Shorten, track, and manage affiliate links</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://bitly.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔗</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Bitly</div>
+                                    <div class="resource-link-desc">URL shortener with click tracking and analytics</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://geniuslink.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🌍</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Geniuslink</div>
+                                    <div class="resource-link-desc">Intelligent link management for Amazon affiliates</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                        </div>
+                        
+                        <h3 style="margin: 2rem 0 1rem; font-size: 1rem; color: var(--primary);">📊 Analytics & Tracking</h3>
+                        <div class="resources-grid">
+                            <a href="https://analytics.google.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📈</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Google Analytics 4</div>
+                                    <div class="resource-link-desc">Track website traffic, conversions, and user behavior</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.hotjar.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔥</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Hotjar</div>
+                                    <div class="resource-link-desc">Heatmaps and session recordings to understand users</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.voluum.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📊</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Voluum</div>
+                                    <div class="resource-link-desc">Advanced affiliate tracking and analytics platform</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.clickmagick.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎯</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">ClickMagick</div>
+                                    <div class="resource-link-desc">Click tracking and conversion optimization</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                        </div>
+                        
+                        <h3 style="margin: 2rem 0 1rem; font-size: 1rem; color: var(--primary);">🎨 Design & Graphics</h3>
+                        <div class="resources-grid">
+                            <a href="https://www.canva.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Canva</div>
+                                    <div class="resource-link-desc">Create graphics, social posts, presentations & more</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.figma.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🖼️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Figma</div>
+                                    <div class="resource-link-desc">Professional design tool - Great for landing pages</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://unsplash.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📷</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Unsplash</div>
+                                    <div class="resource-link-desc">Free high-quality stock photos</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.pexels.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🖼️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Pexels</div>
+                                    <div class="resource-link-desc">Free stock photos and videos</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                        
+                        <h3 style="margin: 2rem 0 1rem; font-size: 1rem; color: var(--primary);">🤖 AI Tools for Affiliates</h3>
+                        <div class="resources-grid">
+                            <a href="https://chat.openai.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🤖</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">ChatGPT</div>
+                                    <div class="resource-link-desc">AI assistant for content ideas, writing, and research</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://claude.ai/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🧠</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Claude AI</div>
+                                    <div class="resource-link-desc">Advanced AI for writing and analysis</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.copy.ai/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">✍️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Copy.ai</div>
+                                    <div class="resource-link-desc">AI copywriting for ads, emails, and social posts</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.midjourney.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🎨</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Midjourney</div>
+                                    <div class="resource-link-desc">AI image generation for unique graphics</div>
+                                </div>
+                                <span class="resource-link-badge">Paid</span>
+                            </a>
+                        </div>
+                        
+                        <h3 style="margin: 2rem 0 1rem; font-size: 1rem; color: var(--primary);">📧 Landing Pages & Funnels</h3>
+                        <div class="resources-grid">
+                            <a href="https://www.systeme.io/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🚀</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Systeme.io</div>
+                                    <div class="resource-link-desc">All-in-one marketing platform - Funnels, email, courses</div>
+                                </div>
+                                <span class="resource-link-badge free">Free Plan</span>
+                            </a>
+                            
+                            <a href="https://www.carrd.co/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Carrd</div>
+                                    <div class="resource-link-desc">Simple, free landing pages in minutes</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.leadpages.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">📑</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Leadpages</div>
+                                    <div class="resource-link-desc">High-converting landing pages and pop-ups</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                            
+                            <a href="https://www.clickfunnels.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon tool">🔄</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">ClickFunnels</div>
+                                    <div class="resource-link-desc">Build sales funnels that convert</div>
+                                </div>
+                                <span class="resource-link-badge">Free Trial</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== ADVANCED TAB ==================== -->
+                <div class="tab-content" id="advanced-tab">
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2>🚀 Advanced Strategies & Scaling</h2>
+                            <span class="count">25+ videos</span>
+                        </div>
+                        
+                        <div class="video-grid">
+                            <a href="https://www.youtube.com/watch?v=Ks6GXMjMfRo" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/Ks6GXMjMfRo/maxresdefault.jpg" alt="Scale Affiliate">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Scale to $100K/Month in Affiliate Marketing</div>
+                                    <div class="video-channel">Authority Hacker</div>
+                                    <div class="video-stats"><span>890K views</span><span>1 hr 15 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=qJvbqKNLmKc" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/qJvbqKNLmKc/maxresdefault.jpg" alt="Paid Traffic">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Paid Traffic for Affiliate Marketing (Complete Guide)</div>
+                                    <div class="video-channel">Miles Beckler</div>
+                                    <div class="video-stats"><span>450K views</span><span>48 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=BGTx91t_qX8" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/BGTx91t_qX8/maxresdefault.jpg" alt="Build Team">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Building a Team for Your Affiliate Business</div>
+                                    <div class="video-channel">Matt Diggity</div>
+                                    <div class="video-stats"><span>320K views</span><span>35 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=WH5UU9Fvqc4" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/WH5UU9Fvqc4/maxresdefault.jpg" alt="Site Flipping">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">How to Flip Affiliate Sites for Profit</div>
+                                    <div class="video-channel">Empire Flippers</div>
+                                    <div class="video-stats"><span>280K views</span><span>42 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=5KVb3sHsJT4" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/5KVb3sHsJT4/maxresdefault.jpg" alt="High Ticket">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">High Ticket Affiliate Marketing Strategy</div>
+                                    <div class="video-channel">ODi Productions</div>
+                                    <div class="video-stats"><span>650K views</span><span>38 min</span></div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.youtube.com/watch?v=dLlGxGNpoFQ" target="_blank" class="video-card-new">
+                                <div class="video-thumb">
+                                    <img src="https://img.youtube.com/vi/dLlGxGNpoFQ/maxresdefault.jpg" alt="Multiple Income">
+                                    <div class="play-overlay"><div class="play-btn">▶</div></div>
+                                </div>
+                                <div class="video-content">
+                                    <div class="video-title">Diversifying Income Streams as an Affiliate</div>
+                                    <div class="video-channel">Income School</div>
+                                    <div class="video-stats"><span>420K views</span><span>32 min</span></div>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>🎧 Top Affiliate Marketing Podcasts</h2>
+                            <span class="count">10+ podcasts</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.smartpassiveincome.com/listen/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon podcast">🎙️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Smart Passive Income - Pat Flynn</div>
+                                    <div class="resource-link-desc">One of the most popular online business podcasts</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.authorityhacker.com/podcast/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon podcast">🎙️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Authority Hacker Podcast</div>
+                                    <div class="resource-link-desc">Advanced SEO and affiliate marketing strategies</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://nichepursuits.com/podcast/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon podcast">🎙️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Niche Pursuits Podcast</div>
+                                    <div class="resource-link-desc">Niche site building and affiliate marketing</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                            
+                            <a href="https://www.affiliatebuzz.com/" target="_blank" class="resource-link">
+                                <div class="resource-link-icon podcast">🎙️</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Affiliate Buzz</div>
+                                    <div class="resource-link-desc">Interviews with top affiliate marketers</div>
+                                </div>
+                                <span class="resource-link-badge free">Free</span>
+                            </a>
+                        </div>
+                        
+                        <div class="category-header" style="margin-top: 2.5rem;">
+                            <h2>📚 Recommended Books</h2>
+                            <span class="count">8 books</span>
+                        </div>
+                        
+                        <div class="resources-grid">
+                            <a href="https://www.amazon.com/dp/B08BKSJX9K" target="_blank" class="resource-link">
+                                <div class="resource-link-icon book">📕</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">DotCom Secrets - Russell Brunson</div>
+                                    <div class="resource-link-desc">The underground playbook for growing your company online</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.amazon.com/dp/B07FKZC8Y7" target="_blank" class="resource-link">
+                                <div class="resource-link-icon book">📗</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">$100M Offers - Alex Hormozi</div>
+                                    <div class="resource-link-desc">How to make offers so good people feel stupid saying no</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.amazon.com/dp/B00LZ7GSNU" target="_blank" class="resource-link">
+                                <div class="resource-link-icon book">📘</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Influence - Robert Cialdini</div>
+                                    <div class="resource-link-desc">The psychology of persuasion - Essential for marketers</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://www.amazon.com/dp/B07P6TCPZR" target="_blank" class="resource-link">
+                                <div class="resource-link-icon book">📙</div>
+                                <div class="resource-link-info">
+                                    <div class="resource-link-title">Traffic Secrets - Russell Brunson</div>
+                                    <div class="resource-link-desc">The underground playbook for filling your websites with customers</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/engagement.js"></script>
+    <script>
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        sidebarToggle.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => { e.stopPropagation(); notificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) { notificationDropdown.classList.remove('active'); } });
+        }
+        
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active from all tabs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active to clicked tab
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+                
+                // Scroll to top of content
+                document.querySelector('.dashboard-content').scrollTop = 0;
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.dashboard-search input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                
+                // Search in video cards
+                document.querySelectorAll('.video-card-new').forEach(card => {
+                    const title = card.querySelector('.video-title')?.textContent.toLowerCase() || '';
+                    const channel = card.querySelector('.video-channel')?.textContent.toLowerCase() || '';
+                    if (title.includes(query) || channel.includes(query)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = query ? 'none' : '';
+                    }
+                });
+                
+                // Search in resource links
+                document.querySelectorAll('.resource-link').forEach(link => {
+                    const title = link.querySelector('.resource-link-title')?.textContent.toLowerCase() || '';
+                    const desc = link.querySelector('.resource-link-desc')?.textContent.toLowerCase() || '';
+                    if (title.includes(query) || desc.includes(query)) {
+                        link.style.display = '';
+                    } else {
+                        link.style.display = query ? 'none' : '';
+                    }
+                });
+            });
+        }
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

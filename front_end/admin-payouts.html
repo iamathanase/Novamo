@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payout Management - Novamo Admin</title>
+    <meta name="description" content="Manage affiliate payouts">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin-dashboard.html" class="admin-logo">
+                    <img src="images/Novamo.png" alt="Novamo">
+                    <div class="admin-logo-text">
+                        <span class="admin-logo-name">Novamo</span>
+                        <span class="admin-badge"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg> Admin</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Main</div>
+                    <a href="admin-dashboard.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</a>
+                    <a href="admin-analytics.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Analytics</a>
+                </div>
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Management</div>
+                    <a href="admin-users.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users</a>
+                    <a href="admin-programs.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/></svg>Programs</a>
+                    <a href="admin-payouts.html" class="admin-nav-link active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Payouts<span class="badge">23</span></a>
+                </div>
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Content</div>
+                    <a href="admin-content.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>Content</a>
+                    <a href="admin-settings.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <div class="admin-user-card"><div class="admin-user-avatar" id="userAvatar">AA</div><div class="admin-user-info"><div class="admin-user-name" id="userName">Athanase Abayo</div><div class="admin-user-role">Administrator</div></div></div>
+                <a href="dashboard.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Switch to User</a>
+                <a href="#" class="admin-nav-link" id="logoutBtn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <button class="admin-menu-btn" id="menuBtn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                <div class="admin-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search payouts..."></div>
+                <div class="admin-header-actions">
+                    <button class="theme-toggle" aria-label="Toggle theme"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+                    <div class="admin-notification-wrapper">
+                        <button class="admin-header-btn" id="adminNotificationBtn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
+                        <div class="admin-notification-dropdown" id="adminNotificationDropdown">
+                            <div class="admin-notif-header"><h4>Notifications</h4><button class="admin-mark-read">Mark all read</button></div>
+                            <div class="admin-notif-list">
+                                <div class="admin-notif-item unread"><div class="admin-notif-icon user"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="admin-notif-content"><p><strong>New user registered</strong> - Sarah Mitchell joined as affiliate</p><span>2 min ago</span></div></div>
+                                <div class="admin-notif-item unread"><div class="admin-notif-icon money"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="admin-notif-content"><p><strong>Payout request</strong> - James Okonkwo requested $3,500</p><span>15 min ago</span></div></div>
+                                <div class="admin-notif-item"><div class="admin-notif-icon alert"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div class="admin-notif-content"><p><strong>Program pending</strong> - TechGear Store needs review</p><span>1 hour ago</span></div></div>
+                            </div>
+                            <div class="admin-notif-footer"><a href="admin-analytics.html">View all activity</a></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1 class="admin-page-title">Payout Management</h1>
+                        <p class="admin-page-subtitle">Review and process affiliate payout requests</p>
+                    </div>
+                    <div class="admin-page-actions">
+                        <button class="admin-btn admin-btn-secondary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Export Report</button>
+                        <button class="admin-btn admin-btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Process All</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card warning">
+                        <div class="admin-stat-header">
+                            <div class="admin-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        </div>
+                        <div class="admin-stat-value">$12,450</div>
+                        <div class="admin-stat-label">Pending (23 requests)</div>
+                    </div>
+                    <div class="admin-stat-card success">
+                        <div class="admin-stat-header">
+                            <div class="admin-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                            <span class="admin-stat-trend up">↑ 18%</span>
+                        </div>
+                        <div class="admin-stat-value">$45,200</div>
+                        <div class="admin-stat-label">Approved This Month</div>
+                    </div>
+                    <div class="admin-stat-card info">
+                        <div class="admin-stat-header">
+                            <div class="admin-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        </div>
+                        <div class="admin-stat-value">$2.5M</div>
+                        <div class="admin-stat-label">Total Paid Out</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-header">
+                            <div class="admin-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                        </div>
+                        <div class="admin-stat-value">847</div>
+                        <div class="admin-stat-label">Active Affiliates</div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="admin-filters">
+                    <div class="admin-filter-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" placeholder="Search by user or transaction ID..." id="searchInput">
+                    </div>
+                    <div class="admin-filter-group">
+                        <label>Status:</label>
+                        <select class="admin-filter-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="completed">Completed</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="admin-filter-group">
+                        <label>Method:</label>
+                        <select class="admin-filter-select" id="methodFilter">
+                            <option value="all">All Methods</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="crypto">Crypto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Payouts Table -->
+                <div class="admin-card">
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Requested</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payoutsTable">
+                                <tr data-status="pending" data-method="paypal">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">SM</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Sarah Mitchell</span><span class="admin-user-cell-email">sarah.mitchell@email.com</span></div></div></td>
+                                    <td><strong style="font-size: 1.1rem;">$1,250.00</strong></td>
+                                    <td><span style="display: flex; align-items: center; gap: 0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#00457C"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.629h6.724c2.332 0 4.058.625 5.13 1.86.972 1.12 1.322 2.63.99 4.49-.02.11-.04.22-.07.33-.73 3.76-3.24 5.69-7.47 5.69H8.67l-.97 5.88a.64.64 0 0 1-.63.53z"/></svg>PayPal</span></td>
+                                    <td><span class="admin-status-badge pending">Pending</span></td>
+                                    <td>Dec 27, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn success" title="Approve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></button><button class="admin-action-btn danger" title="Reject"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button></div></td>
+                                </tr>
+                                <tr data-status="pending" data-method="bank">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">JO</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">James Okonkwo</span><span class="admin-user-cell-email">james.okonkwo@email.com</span></div></div></td>
+                                    <td><strong style="font-size: 1.1rem;">$3,500.00</strong></td>
+                                    <td><span style="display: flex; align-items: center; gap: 0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Bank Transfer</span></td>
+                                    <td><span class="admin-status-badge pending">Pending</span></td>
+                                    <td>Dec 26, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn success" title="Approve"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></button><button class="admin-action-btn danger" title="Reject"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button></div></td>
+                                </tr>
+                                <tr data-status="approved" data-method="bank">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">FH</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Fatima Hassan</span><span class="admin-user-cell-email">fatima.hassan@email.com</span></div></div></td>
+                                    <td><strong style="font-size: 1.1rem;">$5,000.00</strong></td>
+                                    <td><span style="display: flex; align-items: center; gap: 0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Bank Transfer</span></td>
+                                    <td><span class="admin-status-badge active">Approved</span></td>
+                                    <td>Dec 25, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit" title="View Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+                                </tr>
+                                <tr data-status="completed" data-method="paypal">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">CW</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Chen Wei</span><span class="admin-user-cell-email">chen.wei@email.com</span></div></div></td>
+                                    <td><strong style="font-size: 1.1rem;">$2,200.00</strong></td>
+                                    <td><span style="display: flex; align-items: center; gap: 0.5rem;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#00457C"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.629h6.724c2.332 0 4.058.625 5.13 1.86.972 1.12 1.322 2.63.99 4.49-.02.11-.04.22-.07.33-.73 3.76-3.24 5.69-7.47 5.69H8.67l-.97 5.88a.64.64 0 0 1-.63.53z"/></svg>PayPal</span></td>
+                                    <td><span class="admin-status-badge" style="background: rgba(59,130,246,0.15); color: #3b82f6;">Completed</span></td>
+                                    <td>Dec 20, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit" title="View Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="admin-pagination">
+                        <span class="admin-pagination-info">Showing 1-4 of 23 payouts</span>
+                        <div class="admin-pagination-btns">
+                            <button class="admin-pagination-btn">Previous</button>
+                            <button class="admin-pagination-btn active">1</button>
+                            <button class="admin-pagination-btn">2</button>
+                            <button class="admin-pagination-btn">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!auth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+            if (!auth.isAdmin()) { window.location.href = 'dashboard.html'; return; }
+            const user = auth.getCurrentUser();
+            document.getElementById('userName').textContent = `${user.firstName} ${user.lastName}`;
+            const avatar = auth.getAvatar();
+            const avatarEl = document.getElementById('userAvatar');
+            if (avatar) {
+                avatarEl.style.backgroundImage = `url(${avatar})`;
+                avatarEl.style.backgroundSize = 'cover';
+                avatarEl.style.backgroundPosition = 'center';
+                avatarEl.textContent = '';
+                avatarEl.classList.add('has-image');
+            } else {
+                avatarEl.textContent = `${user.firstName[0]}${user.lastName[0]}`;
+            }
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        menuBtn.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); auth.logout(); });
+
+        // Admin Notification dropdown
+        const adminNotificationBtn = document.getElementById('adminNotificationBtn');
+        const adminNotificationDropdown = document.getElementById('adminNotificationDropdown');
+        if (adminNotificationBtn && adminNotificationDropdown) {
+            adminNotificationBtn.addEventListener('click', (e) => { e.stopPropagation(); adminNotificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!adminNotificationDropdown.contains(e.target) && !adminNotificationBtn.contains(e.target)) { adminNotificationDropdown.classList.remove('active'); } });
+            const markAllBtn = adminNotificationDropdown.querySelector('.admin-mark-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { adminNotificationDropdown.querySelectorAll('.admin-notif-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = adminNotificationBtn.querySelector('.dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+
+        // Filtering
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const methodFilter = document.getElementById('methodFilter');
+        const payoutsTable = document.getElementById('payoutsTable');
+
+        function filterPayouts() {
+            const search = searchInput.value.toLowerCase();
+            const status = statusFilter.value;
+            const method = methodFilter.value;
+            payoutsTable.querySelectorAll('tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const matchSearch = !search || text.includes(search);
+                const matchStatus = status === 'all' || row.dataset.status === status;
+                const matchMethod = method === 'all' || row.dataset.method === method;
+                row.style.display = matchSearch && matchStatus && matchMethod ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterPayouts);
+        statusFilter.addEventListener('change', filterPayouts);
+        methodFilter.addEventListener('change', filterPayouts);
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

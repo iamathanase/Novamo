@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs - Novamo</title>
+    <meta name="description" content="Browse and join affiliate programs">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon"><img src="images/Novamo.png" alt="Novamo"></div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/></svg>Dashboard</a>
+                    <a href="dashboard-programs.html" class="sidebar-link active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>Programs<span class="sidebar-link-badge">500+</span></a>
+                    <a href="dashboard-links.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/></svg>My Links</a>
+                    <a href="dashboard-analytics.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>Analytics</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg>Wallet</a>
+                    <a href="dashboard-payouts.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>Payouts</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>Academy</a>
+                    <a href="dashboard-community.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>Community</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Achievements<span class="sidebar-link-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔥22</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard-settings.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                <a href="index.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                    <div class="dashboard-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/></svg><input type="text" placeholder="Search programs..."></div>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="theme-toggle" aria-label="Toggle theme"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notification-dot"></span></button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header"><h4>Notifications</h4><button class="mark-all-read">Mark all read</button></div>
+                            <div class="notification-list">
+                                <div class="notification-item unread"><div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New commission earned!</strong> You earned $45.00 from TechGear Store</p><span class="notification-time">2 minutes ago</span></div></div>
+                                <div class="notification-item unread"><div class="notification-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New referral!</strong> Someone signed up using your link</p><span class="notification-time">1 hour ago</span></div></div>
+                                <div class="notification-item"><div class="notification-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="notification-content"><p class="notification-text"><strong>Achievement unlocked!</strong> You reached Gold level</p><span class="notification-time">Yesterday</span></div></div>
+                            </div>
+                            <div class="notification-footer"><a href="dashboard-settings.html">View all notifications</a></div>
+                        </div>
+                    </div>
+                    <div class="user-menu"><div class="user-avatar">AA</div><div class="user-info"><div class="user-name">Athanase Abayo</div><div class="user-role">Diamond Admin</div></div></div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="programs-header">
+                    <div>
+                        <h1 class="dashboard-title">Affiliate Programs 🚀</h1>
+                        <p class="dashboard-subtitle">Browse 500+ programs from top brands and start earning</p>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="programs-filters" style="margin-bottom: 2rem;">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="e-commerce">E-commerce</button>
+                    <button class="filter-btn" data-filter="web-hosting">Web Hosting</button>
+                    <button class="filter-btn" data-filter="saas">SaaS</button>
+                    <button class="filter-btn" data-filter="finance">Finance</button>
+                    <button class="filter-btn" data-filter="education">Education</button>
+                    <button class="filter-btn" data-filter="health">Health</button>
+                </div>
+                
+                <!-- Programs Grid -->
+                <div class="programs-grid">
+                    <div class="program-card" data-category="e-commerce">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">AM</div>
+                            <div class="program-card-info">
+                                <h3>Amazon Associates</h3>
+                                <div class="program-card-category">E-commerce</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.8 (2.5k)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">1-10%</div><div class="program-stat-label">Commission</div></div>
+                                <div class="program-stat"><div class="program-stat-value">24h</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$10</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">Instant Approval</span><span class="program-tag">Global</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+                    
+                    <div class="program-card" data-category="e-commerce">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">JM</div>
+                            <div class="program-card-info">
+                                <h3>Jumia Affiliate</h3>
+                                <div class="program-card-category">E-commerce</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.6 (1.8k)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">2-11%</div><div class="program-stat-label">Commission</div></div>
+                                <div class="program-stat"><div class="program-stat-value">30d</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$20</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">Africa</span><span class="program-tag">Mobile Money</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+                    
+                    <div class="program-card" data-category="web-hosting">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">HB</div>
+                            <div class="program-card-info">
+                                <h3>Hostinger</h3>
+                                <div class="program-card-category">Web Hosting</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.9 (3.2k)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">60%</div><div class="program-stat-label">Commission</div></div>
+                                <div class="program-stat"><div class="program-stat-value">30d</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$100</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">High Commission</span><span class="program-tag">Recurring</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+
+                    
+                    <div class="program-card" data-category="saas">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">CF</div>
+                            <div class="program-card-info">
+                                <h3>Canva Pro</h3>
+                                <div class="program-card-category">Design Tools</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.7 (1.5k)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">$36</div><div class="program-stat-label">Per Sale</div></div>
+                                <div class="program-stat"><div class="program-stat-value">30d</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$50</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">SaaS</span><span class="program-tag">Popular</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+                    
+                    <div class="program-card" data-category="saas e-commerce">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">SP</div>
+                            <div class="program-card-info">
+                                <h3>Shopify</h3>
+                                <div class="program-card-category">E-commerce Platform</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.8 (2.1k)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">$150</div><div class="program-stat-label">Per Sale</div></div>
+                                <div class="program-stat"><div class="program-stat-value">30d</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$25</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">High Ticket</span><span class="program-tag">Recurring</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+                    
+                    <div class="program-card" data-category="web-hosting">
+                        <div class="program-card-header">
+                            <div class="program-card-logo">NM</div>
+                            <div class="program-card-info">
+                                <h3>Namecheap</h3>
+                                <div class="program-card-category">Domains & Hosting</div>
+                                <div class="program-card-rating"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.5 (980)</span></div>
+                            </div>
+                        </div>
+                        <div class="program-card-body">
+                            <div class="program-card-stats">
+                                <div class="program-stat"><div class="program-stat-value highlight">20-35%</div><div class="program-stat-label">Commission</div></div>
+                                <div class="program-stat"><div class="program-stat-value">30d</div><div class="program-stat-label">Cookie</div></div>
+                                <div class="program-stat"><div class="program-stat-value">$50</div><div class="program-stat-label">Min Payout</div></div>
+                            </div>
+                            <div class="program-card-tags"><span class="program-tag">Tech</span><span class="program-tag">Reliable</span></div>
+                        </div>
+                        <div class="program-card-footer"><button class="btn btn-primary" style="flex:1;">Join Program</button><button class="btn btn-outline">Details</button></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/engagement.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        sidebarToggle.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => { e.stopPropagation(); notificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) { notificationDropdown.classList.remove('active'); } });
+            const markAllBtn = notificationDropdown.querySelector('.mark-all-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { notificationDropdown.querySelectorAll('.notification-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = notificationBtn.querySelector('.notification-dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+        
+        // Program filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.program-card').forEach(card => {
+                    const categories = card.getAttribute('data-category') || '';
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - Novamo</title>
+    <meta name="description" content="Your achievements and progress">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="apple-touch-icon" href="images/Novamo.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon"><img src="images/Novamo.png" alt="Novamo"></div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-programs.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>
+                        Programs
+                    </a>
+                    <a href="dashboard-links.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/></svg>
+                        My Links
+                    </a>
+                    <a href="dashboard-analytics.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>
+                        Analytics
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg>
+                        Wallet
+                    </a>
+                    <a href="dashboard-payouts.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>
+                        Payouts
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>
+                        Academy
+                    </a>
+                    <a href="dashboard-community.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>
+                        Community
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link active">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        Achievements
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard-settings.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                <a href="index.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                    <h2 style="font-size: 1.25rem; font-weight: 600;">Achievements & Progress</h2>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header"><h4>Notifications</h4><button class="mark-all-read">Mark all read</button></div>
+                            <div class="notification-list">
+                                <div class="notification-item unread"><div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New commission earned!</strong> You earned $45.00 from TechGear Store</p><span class="notification-time">2 minutes ago</span></div></div>
+                                <div class="notification-item unread"><div class="notification-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New referral!</strong> Someone signed up using your link</p><span class="notification-time">1 hour ago</span></div></div>
+                                <div class="notification-item"><div class="notification-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="notification-content"><p class="notification-text"><strong>Achievement unlocked!</strong> You reached Gold level</p><span class="notification-time">Yesterday</span></div></div>
+                            </div>
+                            <div class="notification-footer"><a href="dashboard-settings.html">View all notifications</a></div>
+                        </div>
+                    </div>
+                    <div class="user-menu"><div class="user-avatar">AA</div></div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <!-- Level Progress Hero -->
+                <div class="level-hero">
+                    <div class="level-hero-content">
+                        <div class="level-badge-large gold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div class="level-info">
+                            <h1 class="level-title">Gold Affiliate</h1>
+                            <p class="level-subtitle">7,500 / 10,000 XP to Platinum</p>
+                            <div class="level-progress-bar">
+                                <div class="level-progress-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="level-stats">
+                            <div class="level-stat">
+                                <span class="level-stat-value">22</span>
+                                <span class="level-stat-label">Day Streak 🔥</span>
+                            </div>
+                            <div class="level-stat">
+                                <span class="level-stat-value">12/18</span>
+                                <span class="level-stat-label">Badges Earned</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streak Calendar -->
+                <div class="dashboard-card" style="margin-bottom: 1.5rem;">
+                    <div class="dashboard-card-header">
+                        <h2 class="dashboard-card-title">🔥 Activity Streak</h2>
+                        <span class="streak-counter">22 Days</span>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="streak-week">
+                            <div class="streak-day active"><span>M</span><div class="streak-dot"></div></div>
+                            <div class="streak-day active"><span>T</span><div class="streak-dot"></div></div>
+                            <div class="streak-day active"><span>W</span><div class="streak-dot"></div></div>
+                            <div class="streak-day missed"><span>T</span><div class="streak-dot"></div></div>
+                            <div class="streak-day active"><span>F</span><div class="streak-dot"></div></div>
+                            <div class="streak-day active"><span>S</span><div class="streak-dot"></div></div>
+                            <div class="streak-day active today"><span>S</span><div class="streak-dot"></div></div>
+                        </div>
+                        <p class="streak-message">Keep it up! 8 more days to unlock "Monthly Master" badge 🌟</p>
+                    </div>
+                </div>
+
+                <!-- Daily Challenges -->
+                <div class="dashboard-card" style="margin-bottom: 1.5rem;">
+                    <div class="dashboard-card-header">
+                        <h2 class="dashboard-card-title">⚡ Daily Challenges</h2>
+                        <span class="challenges-timer">Resets in 14:32:18</span>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="challenges-grid">
+                            <div class="challenge-card completed">
+                                <div class="challenge-icon">🔗</div>
+                                <div class="challenge-info">
+                                    <h4>Link Creator</h4>
+                                    <p>Create 2 new affiliate links</p>
+                                    <div class="challenge-progress-bar"><div class="challenge-progress-fill" style="width: 100%"></div></div>
+                                </div>
+                                <div class="challenge-reward">
+                                    <span class="reward-xp">+50 XP</span>
+                                    <span class="challenge-status">✓</span>
+                                </div>
+                            </div>
+                            <div class="challenge-card in-progress">
+                                <div class="challenge-icon">👆</div>
+                                <div class="challenge-info">
+                                    <h4>Traffic Driver</h4>
+                                    <p>Get 100 clicks on your links</p>
+                                    <div class="challenge-progress-bar"><div class="challenge-progress-fill" style="width: 72%"></div></div>
+                                    <span class="challenge-count">72/100</span>
+                                </div>
+                                <div class="challenge-reward">
+                                    <span class="reward-xp">+75 XP</span>
+                                </div>
+                            </div>
+                            <div class="challenge-card">
+                                <div class="challenge-icon">💬</div>
+                                <div class="challenge-info">
+                                    <h4>Community Helper</h4>
+                                    <p>Reply to 3 community posts</p>
+                                    <div class="challenge-progress-bar"><div class="challenge-progress-fill" style="width: 33%"></div></div>
+                                    <span class="challenge-count">1/3</span>
+                                </div>
+                                <div class="challenge-reward">
+                                    <span class="reward-xp">+40 XP</span>
+                                </div>
+                            </div>
+                            <div class="challenge-card bonus">
+                                <div class="challenge-icon">🌟</div>
+                                <div class="challenge-info">
+                                    <h4>Bonus: First Sale</h4>
+                                    <p>Make a sale today</p>
+                                    <div class="challenge-progress-bar"><div class="challenge-progress-fill" style="width: 0%"></div></div>
+                                    <span class="challenge-count">0/1</span>
+                                </div>
+                                <div class="challenge-reward">
+                                    <span class="reward-xp bonus">+200 XP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="challenges-bonus-bar">
+                            <span>Complete all challenges for bonus:</span>
+                            <span class="bonus-reward">🎁 +100 XP & Mystery Badge</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Section -->
+                <div class="dashboard-card" style="margin-bottom: 1.5rem;">
+                    <div class="dashboard-card-header">
+                        <h2 class="dashboard-card-title">🎯 Your Goals</h2>
+                        <button class="btn btn-outline btn-sm">Edit Goals</button>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="goals-grid">
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <span class="goal-label">Daily Earnings</span>
+                                    <span class="goal-value">$32 / $50</span>
+                                </div>
+                                <div class="goal-progress"><div class="goal-fill" style="width: 64%; background: var(--accent);"></div></div>
+                                <span class="goal-remaining">$18 to go</span>
+                            </div>
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <span class="goal-label">Weekly Earnings</span>
+                                    <span class="goal-value">$385 / $500</span>
+                                </div>
+                                <div class="goal-progress"><div class="goal-fill" style="width: 77%; background: var(--primary);"></div></div>
+                                <span class="goal-remaining">$115 to go</span>
+                            </div>
+                            <div class="goal-card achieved">
+                                <div class="goal-header">
+                                    <span class="goal-label">Monthly Earnings</span>
+                                    <span class="goal-value">$2,850 / $3,000</span>
+                                </div>
+                                <div class="goal-progress"><div class="goal-fill" style="width: 95%; background: var(--gold);"></div></div>
+                                <span class="goal-remaining">Almost there! 🎉</span>
+                            </div>
+                            <div class="goal-card">
+                                <div class="goal-header">
+                                    <span class="goal-label">Daily Clicks</span>
+                                    <span class="goal-value">423 / 500</span>
+                                </div>
+                                <div class="goal-progress"><div class="goal-fill" style="width: 85%; background: #3b82f6;"></div></div>
+                                <span class="goal-remaining">77 clicks to go</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Grid -->
+                <div class="dashboard-card">
+                    <div class="dashboard-card-header">
+                        <h2 class="dashboard-card-title">🏆 Achievements</h2>
+                        <div class="programs-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="unlocked">Unlocked</button>
+                            <button class="filter-btn" data-filter="locked">In Progress</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-card-body">
+                        <div class="achievements-grid" id="achievements-grid">
+                            <!-- Unlocked Achievements -->
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">🎯</div>
+                                <div class="achievement-info">
+                                    <h3>First Blood</h3>
+                                    <p>Make your first sale</p>
+                                </div>
+                                <div class="achievement-date">Dec 15, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">💯</div>
+                                <div class="achievement-info">
+                                    <h3>Century Club</h3>
+                                    <p>Earn $100 in commissions</p>
+                                </div>
+                                <div class="achievement-date">Dec 18, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">💰</div>
+                                <div class="achievement-info">
+                                    <h3>Grand Earner</h3>
+                                    <p>Earn $1,000 in commissions</p>
+                                </div>
+                                <div class="achievement-date">Dec 22, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">🔗</div>
+                                <div class="achievement-info">
+                                    <h3>Link Builder</h3>
+                                    <p>Create your first affiliate link</p>
+                                </div>
+                                <div class="achievement-date">Dec 10, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">⛓️</div>
+                                <div class="achievement-info">
+                                    <h3>Link Master</h3>
+                                    <p>Create 10 affiliate links</p>
+                                </div>
+                                <div class="achievement-date">Dec 20, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">🧲</div>
+                                <div class="achievement-info">
+                                    <h3>Click Magnet</h3>
+                                    <p>Get 1,000 clicks on your links</p>
+                                </div>
+                                <div class="achievement-date">Dec 25, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">⭐</div>
+                                <div class="achievement-info">
+                                    <h3>Viral Star</h3>
+                                    <p>Get 10,000 clicks on your links</p>
+                                </div>
+                                <div class="achievement-date">Dec 27, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">🔥</div>
+                                <div class="achievement-info">
+                                    <h3>Week Warrior</h3>
+                                    <p>7-day activity streak</p>
+                                </div>
+                                <div class="achievement-date">Dec 20, 2025</div>
+                            </div>
+                            <div class="achievement-card unlocked" data-status="unlocked">
+                                <div class="achievement-icon">🤝</div>
+                                <div class="achievement-info">
+                                    <h3>Helper</h3>
+                                    <p>Help 10 people in community</p>
+                                </div>
+                                <div class="achievement-date">Dec 26, 2025</div>
+                            </div>
+                            
+                            <!-- Locked/In Progress Achievements -->
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">🤑</div>
+                                <div class="achievement-info">
+                                    <h3>High Roller</h3>
+                                    <p>Earn $5,000 in commissions</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 85%"></div></div>
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">🏆</div>
+                                <div class="achievement-info">
+                                    <h3>Money Machine</h3>
+                                    <p>Earn $10,000 in commissions</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 42%"></div></div>
+                                    <span>42%</span>
+                                </div>
+                            </div>
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">🌟</div>
+                                <div class="achievement-info">
+                                    <h3>Monthly Master</h3>
+                                    <p>30-day activity streak</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 73%"></div></div>
+                                    <span>73%</span>
+                                </div>
+                            </div>
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">👥</div>
+                                <div class="achievement-info">
+                                    <h3>Networker</h3>
+                                    <p>Refer your first affiliate</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 0%"></div></div>
+                                    <span>0%</span>
+                                </div>
+                            </div>
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">🎓</div>
+                                <div class="achievement-info">
+                                    <h3>Graduate</h3>
+                                    <p>Complete 5 academy courses</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 60%"></div></div>
+                                    <span>60%</span>
+                                </div>
+                            </div>
+                            <div class="achievement-card locked" data-status="locked">
+                                <div class="achievement-icon">📚</div>
+                                <div class="achievement-info">
+                                    <h3>Scholar</h3>
+                                    <p>Complete all academy courses</p>
+                                </div>
+                                <div class="achievement-progress">
+                                    <div class="achievement-progress-bar"><div class="achievement-progress-fill" style="width: 25%"></div></div>
+                                    <span>25%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/engagement.js"></script>
+    <script>
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        sidebarToggle.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => { e.stopPropagation(); notificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) { notificationDropdown.classList.remove('active'); } });
+            const markAllBtn = notificationDropdown.querySelector('.mark-all-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { notificationDropdown.querySelectorAll('.notification-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = notificationBtn.querySelector('.notification-dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+        
+        // Achievement filters
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const achievementCards = document.querySelectorAll('.achievement-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                achievementCards.forEach(card => {
+                    const status = card.getAttribute('data-status');
+                    if (filter === 'all') {
+                        card.style.display = '';
+                    } else if (filter === 'unlocked') {
+                        card.style.display = status === 'unlocked' ? '' : 'none';
+                    } else if (filter === 'locked') {
+                        card.style.display = status === 'locked' ? '' : 'none';
+                    }
+                });
+            });
+        });
+        
+        // Celebrate button (demo)
+        document.querySelectorAll('.achievement-card.unlocked').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (window.NovanoEngagement) {
+                    window.NovanoEngagement.celebrate.firework(e.clientX, e.clientY);
+                }
+            });
+        });
+        
+        // Daily challenges countdown timer
+        function updateChallengeTimer() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const diff = midnight - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const timerEl = document.querySelector('.challenges-timer');
+            if (timerEl) {
+                timerEl.textContent = `Resets in ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+        updateChallengeTimer();
+        setInterval(updateChallengeTimer, 1000);
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

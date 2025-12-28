@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Novamo</title>
+    <meta name="description" content="Your affiliate marketing dashboard">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="apple-touch-icon" href="images/Novamo.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon">
+                        <img src="images/Novamo.png" alt="Novamo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 0.75rem;">
+                    </div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link active">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-programs.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                        Programs
+                        <span class="sidebar-link-badge">500+</span>
+                    </a>
+                    <a href="dashboard-links.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+                        My Links
+                    </a>
+                    <a href="dashboard-analytics.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        Analytics
+                    </a>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                        Wallet
+                    </a>
+                    <a href="dashboard-payouts.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                        Payouts
+                    </a>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Academy
+                        <span class="sidebar-link-badge">New</span>
+                    </a>
+                    <a href="dashboard-community.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Community
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        Achievements
+                        <span class="sidebar-link-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);">🔥 22</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="admin-dashboard.html" class="sidebar-link admin-link" id="adminLink" style="display: none;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                    Admin Panel
+                </a>
+                <a href="dashboard-settings.html" class="sidebar-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                    Settings
+                </a>
+                <a href="index.html" class="sidebar-link logout-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                    <div class="dashboard-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" placeholder="Search programs, links, analytics...">
+                    </div>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" title="Toggle sound effects">
+                        <svg class="sound-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <svg class="sound-off" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+                    </button>
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header">
+                                <h4>Notifications</h4>
+                                <button class="mark-all-read">Mark all read</button>
+                            </div>
+                            <div class="notification-list">
+                                <div class="notification-item unread">
+                                    <div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                                    <div class="notification-content">
+                                        <p class="notification-text"><strong>New commission earned!</strong> You earned $45.00 from TechGear Store</p>
+                                        <span class="notification-time">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item unread">
+                                    <div class="notification-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                                    <div class="notification-content">
+                                        <p class="notification-text"><strong>New referral!</strong> Someone signed up using your link</p>
+                                        <span class="notification-time">1 hour ago</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                                    <div class="notification-content">
+                                        <p class="notification-text"><strong>Achievement unlocked!</strong> You reached Gold level</p>
+                                        <span class="notification-time">Yesterday</span>
+                                    </div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/></svg></div>
+                                    <div class="notification-content">
+                                        <p class="notification-text"><strong>New program available!</strong> Fashion Hub is now accepting affiliates</p>
+                                        <span class="notification-time">2 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-footer">
+                                <a href="dashboard-settings.html">View all notifications</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">AA</div>
+                        <div class="user-info">
+                            <div class="user-name">Athanase Abayo</div>
+                            <div class="user-role">Diamond Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                    <div>
+                        <h1 class="dashboard-title">Welcome back, Athanase! 👋</h1>
+                        <p class="dashboard-subtitle">Here's what's happening with your affiliate business today.</p>
+                    </div>
+                    <span class="level-badge gold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        Diamond Level
+                    </span>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon accent">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                                +24%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">$4,285.50</div>
+                        <div class="stat-card-label">Total Earnings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                                +18%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">12,847</div>
+                        <div class="stat-card-label">Total Clicks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                                +32%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">284</div>
+                        <div class="stat-card-label">Conversions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon gold">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                                +5%
+                            </span>
+                        </div>
+                        <div class="stat-card-value">2.21%</div>
+                        <div class="stat-card-label">Conversion Rate</div>
+                    </div>
+                </div>
+
+                <!-- Daily Progress Banner -->
+                <div class="daily-progress-banner">
+                    <div class="daily-progress-left">
+                        <div class="streak-badge">🔥 22</div>
+                        <div class="daily-progress-info">
+                            <span class="daily-progress-title">Daily Challenges</span>
+                            <span class="daily-progress-subtitle">1 of 4 completed • +165 XP available</span>
+                        </div>
+                    </div>
+                    <div class="daily-progress-right">
+                        <div class="daily-mini-challenges">
+                            <div class="mini-challenge done" title="Link Creator ✓">🔗</div>
+                            <div class="mini-challenge active" title="Traffic Driver 72%">👆</div>
+                            <div class="mini-challenge" title="Community Helper 33%">💬</div>
+                            <div class="mini-challenge bonus" title="Bonus: First Sale">🌟</div>
+                        </div>
+                        <a href="dashboard-achievements.html" class="btn btn-sm btn-primary">View All</a>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="dashboard-grid">
+                    <!-- Left Column -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Earnings Chart -->
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h2 class="dashboard-card-title">Earnings Overview</h2>
+                                <a href="dashboard-analytics.html" class="dashboard-card-action">View Details →</a>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div style="position: relative; height: 250px; width: 100%;">
+                                    <canvas id="earningsOverviewChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Top Programs -->
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h2 class="dashboard-card-title">Top Performing Programs</h2>
+                                <a href="dashboard-programs.html" class="dashboard-card-action">View All →</a>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="programs-list">
+                                    <div class="program-item">
+                                        <div class="program-logo">AM</div>
+                                        <div class="program-info">
+                                            <div class="program-name">Amazon Associates</div>
+                                            <div class="program-category">E-commerce</div>
+                                        </div>
+                                        <div class="program-commission">
+                                            <div class="program-rate">$1,245.00</div>
+                                            <div class="program-type">This month</div>
+                                        </div>
+                                    </div>
+                                    <div class="program-item">
+                                        <div class="program-logo">JM</div>
+                                        <div class="program-info">
+                                            <div class="program-name">Jumia Affiliate</div>
+                                            <div class="program-category">E-commerce</div>
+                                        </div>
+                                        <div class="program-commission">
+                                            <div class="program-rate">$892.50</div>
+                                            <div class="program-type">This month</div>
+                                        </div>
+                                    </div>
+                                    <div class="program-item">
+                                        <div class="program-logo">HB</div>
+                                        <div class="program-info">
+                                            <div class="program-name">Hostinger</div>
+                                            <div class="program-category">Web Hosting</div>
+                                        </div>
+                                        <div class="program-commission">
+                                            <div class="program-rate">$650.00</div>
+                                            <div class="program-type">This month</div>
+                                        </div>
+                                    </div>
+                                    <div class="program-item">
+                                        <div class="program-logo">CF</div>
+                                        <div class="program-info">
+                                            <div class="program-name">Canva Pro</div>
+                                            <div class="program-category">Design Tools</div>
+                                        </div>
+                                        <div class="program-commission">
+                                            <div class="program-rate">$425.00</div>
+                                            <div class="program-type">This month</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h2 class="dashboard-card-title">Quick Actions</h2>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="quick-actions">
+                                    <a href="dashboard-links.html" class="quick-action">
+                                        <div class="quick-action-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg>
+                                        </div>
+                                        <span class="quick-action-label">Create Link</span>
+                                    </a>
+                                    <a href="dashboard-programs.html" class="quick-action">
+                                        <div class="quick-action-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                        </div>
+                                        <span class="quick-action-label">Find Programs</span>
+                                    </a>
+                                    <a href="dashboard-wallet.html" class="quick-action">
+                                        <div class="quick-action-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                                        </div>
+                                        <span class="quick-action-label">Withdraw</span>
+                                    </a>
+                                    <a href="dashboard-academy.html" class="quick-action">
+                                        <div class="quick-action-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                        </div>
+                                        <span class="quick-action-label">Learn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h2 class="dashboard-card-title">Recent Activity</h2>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="activity-feed">
+                                    <div class="activity-item">
+                                        <div class="activity-icon sale">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p class="activity-text">New sale! You earned <strong>$45.00</strong> from Amazon</p>
+                                            <p class="activity-time">2 minutes ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon click">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p class="activity-text"><strong>156 clicks</strong> on your Jumia link today</p>
+                                            <p class="activity-time">1 hour ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon payout">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p class="activity-text">Payout of <strong>$500.00</strong> processed</p>
+                                            <p class="activity-time">Yesterday</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon signup">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                                        </div>
+                                        <div class="activity-content">
+                                            <p class="activity-text">Joined <strong>Hostinger</strong> affiliate program</p>
+                                            <p class="activity-time">2 days ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Leaderboard -->
+                        <div class="dashboard-card">
+                            <div class="dashboard-card-header">
+                                <h2 class="dashboard-card-title">Top Affiliates This Month</h2>
+                            </div>
+                            <div class="dashboard-card-body">
+                                <div class="leaderboard-list">
+                                    <div class="leaderboard-item">
+                                        <div class="leaderboard-rank gold">1</div>
+                                        <div class="leaderboard-user">
+                                            <div class="leaderboard-avatar"></div>
+                                            <span class="leaderboard-name">Sarah K.</span>
+                                        </div>
+                                        <span class="leaderboard-earnings">$12,450</span>
+                                    </div>
+                                    <div class="leaderboard-item">
+                                        <div class="leaderboard-rank silver">2</div>
+                                        <div class="leaderboard-user">
+                                            <div class="leaderboard-avatar"></div>
+                                            <span class="leaderboard-name">Michael O.</span>
+                                        </div>
+                                        <span class="leaderboard-earnings">$9,820</span>
+                                    </div>
+                                    <div class="leaderboard-item">
+                                        <div class="leaderboard-rank bronze">3</div>
+                                        <div class="leaderboard-user">
+                                            <div class="leaderboard-avatar"></div>
+                                            <span class="leaderboard-name">Amina B.</span>
+                                        </div>
+                                        <span class="leaderboard-earnings">$8,150</span>
+                                    </div>
+                                    <div class="leaderboard-item">
+                                        <div class="leaderboard-rank default">4</div>
+                                        <div class="leaderboard-user">
+                                            <div class="leaderboard-avatar"></div>
+                                            <span class="leaderboard-name">You</span>
+                                        </div>
+                                        <span class="leaderboard-earnings">$4,285</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/engagement.js"></script>
+    <script>
+        // Sidebar toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active');
+        });
+        
+        sidebarOverlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // Sound toggle
+        const soundToggle = document.getElementById('soundToggle');
+        if (soundToggle) {
+            const soundOn = soundToggle.querySelector('.sound-on');
+            const soundOff = soundToggle.querySelector('.sound-off');
+            
+            // Check initial state
+            if (localStorage.getItem('novamo_sound_muted') === 'true') {
+                soundOn.style.display = 'none';
+                soundOff.style.display = 'block';
+                soundToggle.classList.add('muted');
+            }
+            
+            soundToggle.addEventListener('click', () => {
+                if (window.NovamoSounds) {
+                    const isNowMuted = !window.NovamoSounds.toggleMute();
+                    soundOn.style.display = isNowMuted ? 'none' : 'block';
+                    soundOff.style.display = isNowMuted ? 'block' : 'none';
+                    soundToggle.classList.toggle('muted', isNowMuted);
+                    
+                    if (!isNowMuted) {
+                        window.NovamoSounds.notification();
+                    }
+                }
+            });
+        }
+
+        // Show admin link if user is admin
+        if (auth.isAdmin()) {
+            document.getElementById('adminLink').style.display = 'flex';
+        }
+
+        // Handle logout
+        document.querySelector('.logout-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            auth.logout();
+        });
+
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notificationDropdown.classList.toggle('active');
+            });
+            
+            // Close when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) {
+                    notificationDropdown.classList.remove('active');
+                }
+            });
+            
+            // Mark all as read
+            const markAllBtn = notificationDropdown.querySelector('.mark-all-read');
+            if (markAllBtn) {
+                markAllBtn.addEventListener('click', () => {
+                    notificationDropdown.querySelectorAll('.notification-item.unread').forEach(item => {
+                        item.classList.remove('unread');
+                    });
+                    const dot = notificationBtn.querySelector('.notification-dot');
+                    if (dot) dot.style.display = 'none';
+                });
+            }
+        }
+
+        // Earnings Overview Chart
+        const earningsCtx = document.getElementById('earningsOverviewChart');
+        if (earningsCtx) {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const textColor = isDark ? '#a1a1aa' : '#71717a';
+            const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+            
+            new Chart(earningsCtx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Earnings ($)',
+                        data: [850, 1120, 980, 1335],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.15)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#8b5cf6',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, callback: function(value) { return '$' + value; } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: textColor }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Novamo Admin</title>
+    <meta name="description" content="Manage all platform users">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <div class="admin-sidebar-overlay" id="sidebarOverlay"></div>
+        
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="sidebar">
+            <div class="admin-sidebar-header">
+                <a href="admin-dashboard.html" class="admin-logo">
+                    <img src="images/Novamo.png" alt="Novamo">
+                    <div class="admin-logo-text">
+                        <span class="admin-logo-name">Novamo</span>
+                        <span class="admin-badge"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg> Admin</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Main</div>
+                    <a href="admin-dashboard.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Dashboard</a>
+                    <a href="admin-analytics.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Analytics</a>
+                </div>
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Management</div>
+                    <a href="admin-users.html" class="admin-nav-link active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Users<span class="badge">128</span></a>
+                    <a href="admin-programs.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1"/></svg>Programs</a>
+                    <a href="admin-payouts.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Payouts<span class="badge">23</span></a>
+                </div>
+                <div class="admin-nav-section">
+                    <div class="admin-nav-title">Content</div>
+                    <a href="admin-content.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>Content</a>
+                    <a href="admin-settings.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <div class="admin-user-card"><div class="admin-user-avatar" id="userAvatar">AA</div><div class="admin-user-info"><div class="admin-user-name" id="userName">Athanase Abayo</div><div class="admin-user-role">Administrator</div></div></div>
+                <a href="dashboard.html" class="admin-nav-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Switch to User</a>
+                <a href="#" class="admin-nav-link" id="logoutBtn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <button class="admin-menu-btn" id="menuBtn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                <div class="admin-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="text" placeholder="Search users..."></div>
+                <div class="admin-header-actions">
+                    <button class="theme-toggle" aria-label="Toggle theme"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg><svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+                    <div class="admin-notification-wrapper">
+                        <button class="admin-header-btn" id="adminNotificationBtn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot"></span></button>
+                        <div class="admin-notification-dropdown" id="adminNotificationDropdown">
+                            <div class="admin-notif-header"><h4>Notifications</h4><button class="admin-mark-read">Mark all read</button></div>
+                            <div class="admin-notif-list">
+                                <div class="admin-notif-item unread"><div class="admin-notif-icon user"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="admin-notif-content"><p><strong>New user registered</strong> - Sarah Mitchell joined as affiliate</p><span>2 min ago</span></div></div>
+                                <div class="admin-notif-item unread"><div class="admin-notif-icon money"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="admin-notif-content"><p><strong>Payout request</strong> - James Okonkwo requested $3,500</p><span>15 min ago</span></div></div>
+                                <div class="admin-notif-item"><div class="admin-notif-icon alert"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div class="admin-notif-content"><p><strong>Program pending</strong> - TechGear Store needs review</p><span>1 hour ago</span></div></div>
+                            </div>
+                            <div class="admin-notif-footer"><a href="admin-analytics.html">View all activity</a></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="admin-content">
+                <div class="admin-page-header">
+                    <div>
+                        <h1 class="admin-page-title">User Management</h1>
+                        <p class="admin-page-subtitle">Manage all platform users and their permissions</p>
+                    </div>
+                    <div class="admin-page-actions">
+                        <button class="admin-btn admin-btn-secondary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Export</button>
+                        <button class="admin-btn admin-btn-primary" onclick="openModal()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>Add User</button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="admin-filters">
+                    <div class="admin-filter-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" placeholder="Search by name or email..." id="searchInput">
+                    </div>
+                    <div class="admin-filter-group">
+                        <label>Role:</label>
+                        <select class="admin-filter-select" id="roleFilter">
+                            <option value="all">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="affiliate">Affiliate</option>
+                            <option value="business">Business</option>
+                        </select>
+                    </div>
+                    <div class="admin-filter-group">
+                        <label>Status:</label>
+                        <select class="admin-filter-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                    <div class="admin-filter-group">
+                        <label>Level:</label>
+                        <select class="admin-filter-select" id="levelFilter">
+                            <option value="all">All Levels</option>
+                            <option value="bronze">Bronze</option>
+                            <option value="silver">Silver</option>
+                            <option value="gold">Gold</option>
+                            <option value="platinum">Platinum</option>
+                            <option value="diamond">Diamond</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="admin-card">
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Level</th>
+                                    <th>Status</th>
+                                    <th>Earnings</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <tr data-role="admin" data-status="active" data-level="diamond">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar admin">AA</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Athanase Abayo</span><span class="admin-user-cell-email">athanase.abayo@gmail.com</span></div></div></td>
+                                    <td><span class="admin-role-badge admin">Admin</span></td>
+                                    <td><span class="admin-level-badge diamond">Diamond</span></td>
+                                    <td><span class="admin-status-badge active">Active</span></td>
+                                    <td><strong>$125,000</strong></td>
+                                    <td>Jan 1, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button></div></td>
+                                </tr>
+                                <tr data-role="admin" data-status="active" data-level="diamond">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar admin">OH</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Otto Hans</span><span class="admin-user-cell-email">Otto@gmail.com</span></div></div></td>
+                                    <td><span class="admin-role-badge admin">Admin</span></td>
+                                    <td><span class="admin-level-badge diamond">Diamond</span></td>
+                                    <td><span class="admin-status-badge active">Active</span></td>
+                                    <td><strong>$98,000</strong></td>
+                                    <td>Jan 1, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button></div></td>
+                                </tr>
+                                <tr data-role="affiliate" data-status="active" data-level="gold">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">SM</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Sarah Mitchell</span><span class="admin-user-cell-email">sarah.mitchell@email.com</span></div></div></td>
+                                    <td><span class="admin-role-badge affiliate">Affiliate</span></td>
+                                    <td><span class="admin-level-badge gold">Gold</span></td>
+                                    <td><span class="admin-status-badge active">Active</span></td>
+                                    <td><strong>$15,420</strong></td>
+                                    <td>Dec 15, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="admin-action-btn danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" x2="19.07" y1="4.93" y2="19.07"/></svg></button></div></td>
+                                </tr>
+                                <tr data-role="affiliate" data-status="active" data-level="platinum">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">JO</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">James Okonkwo</span><span class="admin-user-cell-email">james.okonkwo@email.com</span></div></div></td>
+                                    <td><span class="admin-role-badge affiliate">Affiliate</span></td>
+                                    <td><span class="admin-level-badge platinum">Platinum</span></td>
+                                    <td><span class="admin-status-badge active">Active</span></td>
+                                    <td><strong>$45,000</strong></td>
+                                    <td>Nov 20, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="admin-action-btn danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" x2="19.07" y1="4.93" y2="19.07"/></svg></button></div></td>
+                                </tr>
+                                <tr data-role="affiliate" data-status="active" data-level="silver">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar">MG</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">Maria Garcia</span><span class="admin-user-cell-email">maria.garcia@email.com</span></div></div></td>
+                                    <td><span class="admin-role-badge affiliate">Affiliate</span></td>
+                                    <td><span class="admin-level-badge silver">Silver</span></td>
+                                    <td><span class="admin-status-badge active">Active</span></td>
+                                    <td><strong>$5,200</strong></td>
+                                    <td>Dec 1, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn edit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="admin-action-btn danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" x2="19.07" y1="4.93" y2="19.07"/></svg></button></div></td>
+                                </tr>
+                                <tr data-role="business" data-status="pending" data-level="gold">
+                                    <td><div class="admin-user-cell"><div class="admin-user-cell-avatar business">TG</div><div class="admin-user-cell-info"><span class="admin-user-cell-name">TechGear Store</span><span class="admin-user-cell-email">partner@techgear.com</span></div></div></td>
+                                    <td><span class="admin-role-badge business">Business</span></td>
+                                    <td><span class="admin-level-badge gold">Gold</span></td>
+                                    <td><span class="admin-status-badge pending">Pending</span></td>
+                                    <td>-</td>
+                                    <td>Dec 23, 2025</td>
+                                    <td><div class="admin-actions"><button class="admin-action-btn success"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></button><button class="admin-action-btn danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="admin-pagination">
+                        <span class="admin-pagination-info">Showing 1-6 of 128 users</span>
+                        <div class="admin-pagination-btns">
+                            <button class="admin-pagination-btn">Previous</button>
+                            <button class="admin-pagination-btn active">1</button>
+                            <button class="admin-pagination-btn">2</button>
+                            <button class="admin-pagination-btn">3</button>
+                            <button class="admin-pagination-btn">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="admin-modal-overlay" id="modal">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 class="admin-modal-title">Add New User</h3>
+                <button class="admin-modal-close" onclick="closeModal()"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="addUserForm">
+                    <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Enter first name" required></div>
+                    <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Enter last name" required></div>
+                    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="user@example.com" required></div>
+                    <div class="form-group"><label class="form-label">Role</label><select class="form-input"><option value="affiliate">Affiliate</option><option value="business">Business</option><option value="admin">Admin</option></select></div>
+                    <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="Min. 8 characters" required></div>
+                </form>
+            </div>
+            <div class="admin-modal-footer">
+                <button class="admin-btn admin-btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="admin-btn admin-btn-primary">Create User</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!auth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+            if (!auth.isAdmin()) { window.location.href = 'dashboard.html'; return; }
+            const user = auth.getCurrentUser();
+            document.getElementById('userName').textContent = `${user.firstName} ${user.lastName}`;
+            const avatar = auth.getAvatar();
+            const avatarEl = document.getElementById('userAvatar');
+            if (avatar) {
+                avatarEl.style.backgroundImage = `url(${avatar})`;
+                avatarEl.style.backgroundSize = 'cover';
+                avatarEl.style.backgroundPosition = 'center';
+                avatarEl.textContent = '';
+                avatarEl.classList.add('has-image');
+            } else {
+                avatarEl.textContent = `${user.firstName[0]}${user.lastName[0]}`;
+            }
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        menuBtn.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); auth.logout(); });
+
+        // Admin Notification dropdown
+        const adminNotificationBtn = document.getElementById('adminNotificationBtn');
+        const adminNotificationDropdown = document.getElementById('adminNotificationDropdown');
+        if (adminNotificationBtn && adminNotificationDropdown) {
+            adminNotificationBtn.addEventListener('click', (e) => { e.stopPropagation(); adminNotificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!adminNotificationDropdown.contains(e.target) && !adminNotificationBtn.contains(e.target)) { adminNotificationDropdown.classList.remove('active'); } });
+            const markAllBtn = adminNotificationDropdown.querySelector('.admin-mark-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { adminNotificationDropdown.querySelectorAll('.admin-notif-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = adminNotificationBtn.querySelector('.dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+
+        function openModal() { document.getElementById('modal').classList.add('active'); }
+        function closeModal() { document.getElementById('modal').classList.remove('active'); }
+
+        // Filtering
+        const searchInput = document.getElementById('searchInput');
+        const roleFilter = document.getElementById('roleFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const levelFilter = document.getElementById('levelFilter');
+        const usersTable = document.getElementById('usersTable');
+
+        function filterUsers() {
+            const search = searchInput.value.toLowerCase();
+            const role = roleFilter.value;
+            const status = statusFilter.value;
+            const level = levelFilter.value;
+            usersTable.querySelectorAll('tr').forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const matchSearch = !search || text.includes(search);
+                const matchRole = role === 'all' || row.dataset.role === role;
+                const matchStatus = status === 'all' || row.dataset.status === status;
+                const matchLevel = level === 'all' || row.dataset.level === level;
+                row.style.display = matchSearch && matchRole && matchStatus && matchLevel ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterUsers);
+        roleFilter.addEventListener('change', filterUsers);
+        statusFilter.addEventListener('change', filterUsers);
+        levelFilter.addEventListener('change', filterUsers);
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Novamo</title>
+    <meta name="description" content="Manage your account settings">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon"><img src="images/Novamo.png" alt="Novamo"></div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/></svg>Dashboard</a>
+                    <a href="dashboard-programs.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>Programs</a>
+                    <a href="dashboard-links.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/></svg>My Links</a>
+                    <a href="dashboard-analytics.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>Analytics</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg>Wallet</a>
+                    <a href="dashboard-payouts.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>Payouts</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>Academy</a>
+                    <a href="dashboard-community.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>Community</a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Achievements<span class="sidebar-link-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔥22</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard-settings.html" class="sidebar-link active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+                <a href="index.html" class="sidebar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Logout</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+                    <h2 style="font-size: 1.25rem; font-weight: 600;">⚙️ Settings</h2>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header"><h4>Notifications</h4><button class="mark-all-read">Mark all read</button></div>
+                            <div class="notification-list">
+                                <div class="notification-item unread"><div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New commission earned!</strong> You earned $45.00 from TechGear Store</p><span class="notification-time">2 minutes ago</span></div></div>
+                                <div class="notification-item unread"><div class="notification-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New referral!</strong> Someone signed up using your link</p><span class="notification-time">1 hour ago</span></div></div>
+                                <div class="notification-item"><div class="notification-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="notification-content"><p class="notification-text"><strong>Achievement unlocked!</strong> You reached Gold level</p><span class="notification-time">Yesterday</span></div></div>
+                            </div>
+                            <div class="notification-footer"><a href="dashboard-settings.html">View all notifications</a></div>
+                        </div>
+                    </div>
+                    <div class="user-menu"><div class="user-avatar">AA</div><div class="user-info"><div class="user-name">Athanase Abayo</div><div class="user-role">Diamond Admin</div></div></div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="settings-layout">
+                    <!-- Settings Navigation -->
+                    <div class="settings-nav">
+                        <button class="settings-nav-item active" data-tab="profile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+                        <button class="settings-nav-item" data-tab="security"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Security</button>
+                        <button class="settings-nav-item" data-tab="notifications"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg>Notifications</button>
+                        <button class="settings-nav-item" data-tab="preferences"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>Preferences</button>
+                        <button class="settings-nav-item" data-tab="billing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Billing</button>
+                        <button class="settings-nav-item" data-tab="integrations"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>Integrations</button>
+                        <button class="settings-nav-item" data-tab="referrals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Referrals</button>
+                        <div class="settings-nav-divider"></div>
+                        <button class="settings-nav-item danger" data-tab="danger"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>Danger Zone</button>
+                    </div>
+                    
+                    <!-- Settings Content -->
+                    <div class="settings-content">
+                        <!-- Profile Tab -->
+                        <div class="settings-tab active" id="tab-profile">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">👤 Profile Information</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="profile-header">
+                                        <div class="profile-avatar-large">
+                                            <div class="avatar-placeholder" id="profile-avatar">AA</div>
+                                            <button class="avatar-edit-btn" title="Change photo" onclick="document.getElementById('avatar-upload').click()">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                            </button>
+                                            <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="handleAvatarChange(this)">
+                                        </div>
+                                        <div class="profile-info-header">
+                                            <h3 id="display-name">Athanase Abayo</h3>
+                                            <p id="display-email">athanase.abayo@gmail.com</p>
+                                            <span class="level-badge gold"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Diamond Admin</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <form id="profile-form" class="settings-form" onsubmit="return saveProfile(event)">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="profile-firstName">First Name</label>
+                                                <input type="text" id="profile-firstName" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profile-lastName">Last Name</label>
+                                                <input type="text" id="profile-lastName" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="profile-email">Email Address</label>
+                                                <input type="email" id="profile-email" required>
+                                                <span class="form-hint verified">✓ Verified</span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profile-phone">Phone Number</label>
+                                                <input type="tel" id="profile-phone">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-username">Username</label>
+                                            <div class="input-with-prefix">
+                                                <span class="input-prefix">novamo.com/</span>
+                                                <input type="text" id="profile-username">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="profile-bio">Bio</label>
+                                            <textarea id="profile-bio" rows="3" maxlength="200" placeholder="Tell us about yourself..."></textarea>
+                                            <span class="form-hint"><span id="bio-count">0</span>/200 characters</span>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="profile-website">Website/Blog</label>
+                                                <input type="url" id="profile-website" placeholder="https://yourwebsite.com">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profile-country">Country</label>
+                                                <select id="profile-country">
+                                                    <option value="United States">United States</option>
+                                                    <option value="United Kingdom">United Kingdom</option>
+                                                    <option value="Canada">Canada</option>
+                                                    <option value="Nigeria">Nigeria</option>
+                                                    <option value="Kenya">Kenya</option>
+                                                    <option value="South Africa">South Africa</option>
+                                                    <option value="Ghana">Ghana</option>
+                                                    <option value="India">India</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions">
+                                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            <button type="button" class="btn btn-outline" onclick="resetProfileForm()">Cancel</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="dashboard-card" style="margin-top: 1.5rem;">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🔗 Social Links</h2></div>
+                                <div class="dashboard-card-body">
+                                    <form id="social-form" class="social-links-grid" onsubmit="return saveSocialLinks(event)">
+                                        <div class="social-link-item">
+                                            <div class="social-icon twitter"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                                            <input type="text" id="profile-twitter" placeholder="@username">
+                                        </div>
+                                        <div class="social-link-item">
+                                            <div class="social-icon youtube"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+                                            <input type="text" id="profile-youtube" placeholder="Channel URL">
+                                        </div>
+                                        <div class="social-link-item">
+                                            <div class="social-icon instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></div>
+                                            <input type="text" id="profile-instagram" placeholder="@username">
+                                        </div>
+                                        <div class="social-link-item">
+                                            <div class="social-icon tiktok"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></div>
+                                            <input type="text" id="profile-tiktok" placeholder="@username">
+                                        </div>
+                                        <div class="form-actions" style="grid-column: 1/-1; margin-top: 1rem;">
+                                            <button type="submit" class="btn btn-primary">Save Social Links</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="settings-tab" id="tab-security">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🔐 Password & Authentication</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="security-item"><div class="security-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="security-info"><h4>Password</h4><p>Last changed 30 days ago</p></div><button class="btn btn-outline" onclick="openPasswordModal()">Change Password</button></div>
+                                    <div class="security-item"><div class="security-icon accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="security-info"><h4>Two-Factor Authentication</h4><p>Add an extra layer of security</p></div><label class="toggle-switch"><input type="checkbox" id="2fa-toggle" onchange="toggle2FA(this)"><span class="toggle-slider"></span></label></div>
+                                    <div class="security-item"><div class="security-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div class="security-info"><h4>Recovery Email</h4><p>j***e@backup.com</p></div><button class="btn btn-outline">Update</button></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">📱 Active Sessions</h2><button class="btn btn-outline btn-sm" style="color:var(--destructive)" onclick="signOutAll()">Sign Out All</button></div>
+                                <div class="dashboard-card-body">
+                                    <div class="sessions-list">
+                                        <div class="session-item current"><div class="session-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div><div class="session-info"><h4>Windows PC - Chrome <span class="session-badge current">Current</span></h4><p>New York, USA • Active now</p></div></div>
+                                        <div class="session-item"><div class="session-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></div><div class="session-info"><h4>iPhone 14 Pro - Safari</h4><p>New York, USA • 2 hours ago</p></div><button class="btn btn-outline btn-sm" onclick="revokeSession(this)">Revoke</button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications Tab -->
+                        <div class="settings-tab" id="tab-notifications">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">📧 Email Notifications</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="notification-setting"><div class="notification-info"><h4>New Sale Alerts</h4><p>Get notified instantly when you make a sale</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="salesAlerts"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>Payout Notifications</h4><p>Receive alerts when payouts are processed</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="payoutAlerts"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>Weekly Performance Report</h4><p>Get a summary every Monday</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="weeklyReport"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>New Program Alerts</h4><p>Be notified when new programs are added</p></div><label class="toggle-switch"><input type="checkbox" data-pref="newPrograms"><span class="toggle-slider"></span></label></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🔔 Push Notifications</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="notification-setting"><div class="notification-info"><h4>Browser Notifications</h4><p>Receive real-time notifications</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="browserNotifications"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>Sound Alerts</h4><p>Play a sound when you make a sale</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="soundAlerts"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>Achievement Alerts</h4><p>Get notified when you unlock achievements</p></div><label class="toggle-switch"><input type="checkbox" checked data-pref="achievementAlerts"><span class="toggle-slider"></span></label></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Tab -->
+                        <div class="settings-tab" id="tab-preferences">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🎨 Appearance</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="preference-section">
+                                        <h4>Theme</h4>
+                                        <p>Choose your preferred color scheme</p>
+                                        <div class="theme-options">
+                                            <label class="theme-option"><input type="radio" name="theme" value="dark" checked><div class="theme-preview dark-preview"><div class="preview-header"></div><div class="preview-content"></div></div><span>Dark</span></label>
+                                            <label class="theme-option"><input type="radio" name="theme" value="light"><div class="theme-preview light-preview"><div class="preview-header"></div><div class="preview-content"></div></div><span>Light</span></label>
+                                            <label class="theme-option"><input type="radio" name="theme" value="system"><div class="theme-preview system-preview"><div class="preview-header"></div><div class="preview-content"></div></div><span>System</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🌍 Language & Region</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Language</label><select id="pref-language"><option value="en-US" selected>English (US)</option><option value="en-GB">English (UK)</option><option value="es">Spanish</option><option value="fr">French</option></select></div>
+                                        <div class="form-group"><label>Timezone</label><select id="pref-timezone"><option value="America/New_York" selected>Eastern Time (ET)</option><option value="America/Los_Angeles">Pacific Time (PT)</option><option value="Europe/London">GMT</option></select></div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group"><label>Currency Display</label><select id="pref-currency"><option value="USD" selected>USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+                                        <div class="form-group"><label>Date Format</label><select id="pref-dateFormat"><option value="MM/DD/YYYY" selected>MM/DD/YYYY</option><option value="DD/MM/YYYY">DD/MM/YYYY</option><option value="YYYY-MM-DD">YYYY-MM-DD</option></select></div>
+                                    </div>
+                                    <div class="form-actions"><button class="btn btn-primary" onclick="savePreferences()">Save Preferences</button></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">📊 Dashboard Preferences</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="notification-setting"><div class="notification-info"><h4>Show Live Notifications</h4><p>Display real-time sale and click notifications</p></div><label class="toggle-switch"><input type="checkbox" checked id="live-notifications"><span class="toggle-slider"></span></label></div>
+                                    <div class="notification-setting"><div class="notification-info"><h4>Compact Mode</h4><p>Use smaller cards and tighter spacing</p></div><label class="toggle-switch"><input type="checkbox" id="compact-mode"><span class="toggle-slider"></span></label></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Billing Tab -->
+                        <div class="settings-tab" id="tab-billing">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">💳 Current Plan</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="plans-grid">
+                                        <div class="plan-card current">
+                                            <div class="plan-badge">Current Plan</div>
+                                            <h3>Free Plan</h3>
+                                            <p class="plan-price">$0<span>/month</span></p>
+                                            <ul class="plan-features"><li>✓ Access to 500+ programs</li><li>✓ Basic analytics</li><li>✓ Up to 50 links</li><li>✓ Community access</li></ul>
+                                        </div>
+                                        <div class="plan-card pro">
+                                            <div class="plan-badge pro">Recommended</div>
+                                            <h3>Pro Plan</h3>
+                                            <p class="plan-price">$29<span>/month</span></p>
+                                            <ul class="plan-features"><li>✓ Everything in Free</li><li>✓ Advanced analytics</li><li>✓ Unlimited links</li><li>✓ Priority support</li><li>✓ Custom domains</li><li>✓ API access</li></ul>
+                                            <button class="btn btn-primary" style="width:100%;margin-top:1rem">Upgrade to Pro</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integrations Tab -->
+                        <div class="settings-tab" id="tab-integrations">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🔌 Connected Apps</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="integration-item connected"><div class="integration-icon google">G</div><div class="integration-info"><h4>Google Analytics</h4><p>Connected • Tracking enabled</p></div><button class="btn btn-outline btn-sm">Disconnect</button></div>
+                                    <div class="integration-item"><div class="integration-icon zapier">Z</div><div class="integration-info"><h4>Zapier</h4><p>Automate your workflows</p></div><button class="btn btn-primary btn-sm">Connect</button></div>
+                                    <div class="integration-item"><div class="integration-icon slack">S</div><div class="integration-info"><h4>Slack</h4><p>Get sale notifications in Slack</p></div><button class="btn btn-primary btn-sm">Connect</button></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🔑 API Access</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="api-key-section">
+                                        <label>Your API Key</label>
+                                        <div class="api-key-display">
+                                            <input type="password" value="nvmo_sk_live_xxxxxxxxxxxxxxxxxxxx" readonly id="api-key">
+                                            <button class="btn btn-outline btn-sm" onclick="toggleApiKey()">Show</button>
+                                            <button class="btn btn-outline btn-sm" onclick="copyApiKey()">Copy</button>
+                                        </div>
+                                        <p class="form-hint">Keep this key secret.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Referrals Tab -->
+                        <div class="settings-tab" id="tab-referrals">
+                            <div class="dashboard-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">🎁 Refer & Earn</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="referral-hero"><div class="referral-icon">🎉</div><h3>Earn $25 for every friend you refer!</h3><p>Share your unique link and earn when friends sign up.</p></div>
+                                    <div class="referral-link-box">
+                                        <label>Your Referral Link</label>
+                                        <div class="referral-link-input">
+                                            <input type="text" id="referral-link" readonly>
+                                            <button class="btn btn-primary" onclick="copyReferralLink()">Copy Link</button>
+                                        </div>
+                                    </div>
+                                    <div class="referral-share"><span>Share via:</span><div class="share-buttons"><button class="share-btn twitter">𝕏</button><button class="share-btn facebook">f</button><button class="share-btn whatsapp">💬</button></div></div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card" style="margin-top:1.5rem">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">📊 Referral Stats</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="referral-stats"><div class="referral-stat"><span class="stat-value">12</span><span class="stat-label">Total Referrals</span></div><div class="referral-stat"><span class="stat-value">8</span><span class="stat-label">Active Users</span></div><div class="referral-stat"><span class="stat-value">$200</span><span class="stat-label">Total Earned</span></div><div class="referral-stat"><span class="stat-value">$75</span><span class="stat-label">Pending</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Danger Zone Tab -->
+                        <div class="settings-tab" id="tab-danger">
+                            <div class="dashboard-card danger-card">
+                                <div class="dashboard-card-header"><h2 class="dashboard-card-title">⚠️ Danger Zone</h2></div>
+                                <div class="dashboard-card-body">
+                                    <div class="danger-item"><div class="danger-info"><h4>Export Your Data</h4><p>Download all your data including links, analytics, and earnings.</p></div><button class="btn btn-outline" onclick="exportData()">Export Data</button></div>
+                                    <div class="danger-item"><div class="danger-info"><h4>Deactivate Account</h4><p>Temporarily disable your account.</p></div><button class="btn btn-outline" style="color:var(--warning)">Deactivate</button></div>
+                                    <div class="danger-item"><div class="danger-info"><h4>Delete Account</h4><p>Permanently delete your account. This cannot be undone.</p></div><button class="btn btn-danger" onclick="confirmDeleteAccount()">Delete Account</button></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Password Change Modal -->
+    <div class="modal" id="passwordModal" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Change Password</h3><button class="modal-close" onclick="closeModal('passwordModal')">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Current Password</label><input type="password" id="current-password"></div>
+                <div class="form-group"><label>New Password</label><input type="password" id="new-password"></div>
+                <div class="form-group"><label>Confirm New Password</label><input type="password" id="confirm-password"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('passwordModal')">Cancel</button><button class="btn btn-primary" onclick="changePassword()">Update Password</button></div>
+        </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div class="modal" id="deleteModal" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header"><h3 style="color:var(--destructive)">⚠️ Delete Account</h3><button class="modal-close" onclick="closeModal('deleteModal')">&times;</button></div>
+            <div class="modal-body">
+                <p style="margin-bottom:1rem">This action is <strong>permanent</strong> and cannot be undone. All your data, links, and earnings will be deleted.</p>
+                <div class="form-group"><label>Type "DELETE" to confirm</label><input type="text" id="delete-confirm" placeholder="DELETE"></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('deleteModal')">Cancel</button><button class="btn btn-danger" onclick="deleteAccount()">Delete Forever</button></div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        // ===== Sidebar Toggle =====
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        
+        sidebarToggle?.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            sidebarOverlay.classList.toggle('active');
+        });
+        sidebarOverlay?.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+        });
+
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => { e.stopPropagation(); notificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) { notificationDropdown.classList.remove('active'); } });
+            const markAllBtn = notificationDropdown.querySelector('.mark-all-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { notificationDropdown.querySelectorAll('.notification-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = notificationBtn.querySelector('.notification-dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+
+        // ===== Tab Navigation =====
+        const navItems = document.querySelectorAll('.settings-nav-item');
+        const tabs = document.querySelectorAll('.settings-tab');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const tabId = item.dataset.tab;
+                navItems.forEach(n => n.classList.remove('active'));
+                tabs.forEach(t => t.classList.remove('active'));
+                item.classList.add('active');
+                document.getElementById(`tab-${tabId}`)?.classList.add('active');
+            });
+        });
+
+        // ===== Profile Functions =====
+        function saveProfile(e) {
+            e.preventDefault();
+            if (window.NovamoProfile) {
+                window.NovamoProfile.save();
+                showToast('success', 'Profile saved successfully!');
+            }
+            return false;
+        }
+
+        function resetProfileForm() {
+            if (window.NovamoProfile) {
+                window.NovamoProfile.init();
+                showToast('info', 'Form reset to saved values');
+            }
+        }
+
+        function saveSocialLinks(e) {
+            e.preventDefault();
+            const social = {
+                twitter: document.getElementById('profile-twitter')?.value || '',
+                youtube: document.getElementById('profile-youtube')?.value || '',
+                instagram: document.getElementById('profile-instagram')?.value || '',
+                tiktok: document.getElementById('profile-tiktok')?.value || ''
+            };
+            if (window.NovamoProfile?.manager) {
+                window.NovamoProfile.manager.updateNested('social', social);
+                showToast('success', 'Social links saved!');
+            }
+            return false;
+        }
+
+        function handleAvatarChange(input) {
+            if (input.files && input.files[0]) {
+                if (window.NovamoProfile) {
+                    window.NovamoProfile.handleAvatar(input.files[0]);
+                }
+            }
+        }
+
+        // ===== Bio Character Counter =====
+        const bioInput = document.getElementById('profile-bio');
+        const bioCount = document.getElementById('bio-count');
+        if (bioInput && bioCount) {
+            bioInput.addEventListener('input', () => {
+                bioCount.textContent = bioInput.value.length;
+            });
+            bioCount.textContent = bioInput.value.length;
+        }
+
+        // ===== Security Functions =====
+        function openPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function changePassword() {
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            
+            if (!current || !newPass || !confirm) {
+                showToast('error', 'Please fill in all fields');
+                return;
+            }
+            if (newPass !== confirm) {
+                showToast('error', 'New passwords do not match');
+                return;
+            }
+            if (newPass.length < 8) {
+                showToast('error', 'Password must be at least 8 characters');
+                return;
+            }
+            
+            // Simulate password change
+            showToast('success', 'Password updated successfully!');
+            closeModal('passwordModal');
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+
+        function toggle2FA(checkbox) {
+            if (checkbox.checked) {
+                showToast('success', '2FA enabled! Check your email for setup instructions.');
+            } else {
+                showToast('info', '2FA has been disabled');
+            }
+        }
+
+        function signOutAll() {
+            if (confirm('Sign out of all devices except this one?')) {
+                showToast('success', 'Signed out of all other devices');
+            }
+        }
+
+        function revokeSession(btn) {
+            const item = btn.closest('.session-item');
+            item.style.opacity = '0.5';
+            setTimeout(() => item.remove(), 300);
+            showToast('success', 'Session revoked');
+        }
+
+        // ===== Preferences Functions =====
+        function savePreferences() {
+            const prefs = {
+                language: document.getElementById('pref-language')?.value,
+                timezone: document.getElementById('pref-timezone')?.value,
+                currency: document.getElementById('pref-currency')?.value,
+                dateFormat: document.getElementById('pref-dateFormat')?.value
+            };
+            if (window.NovamoProfile?.manager) {
+                window.NovamoProfile.manager.updateNested('preferences', prefs);
+            }
+            localStorage.setItem('novamo_preferences', JSON.stringify(prefs));
+            showToast('success', 'Preferences saved!');
+        }
+
+        // Theme selection
+        document.querySelectorAll('input[name="theme"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const theme = e.target.value;
+                if (theme === 'system') {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', theme);
+                }
+                localStorage.setItem('theme', theme);
+            });
+        });
+
+        // Load saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.querySelector(`input[name="theme"][value="${savedTheme}"]`)?.click();
+
+        // ===== API Key Functions =====
+        function toggleApiKey() {
+            const input = document.getElementById('api-key');
+            const btn = input.nextElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'Show';
+            }
+        }
+
+        function copyApiKey() {
+            const input = document.getElementById('api-key');
+            navigator.clipboard.writeText(input.value);
+            showToast('success', 'API key copied to clipboard!');
+        }
+
+        // ===== Referral Functions =====
+        function initReferralLink() {
+            const username = window.NovamoProfile?.manager?.profile?.username || 'user';
+            const link = document.getElementById('referral-link');
+            if (link) link.value = `https://novamo.com/ref/${username}`;
+        }
+
+        function copyReferralLink() {
+            const link = document.getElementById('referral-link');
+            navigator.clipboard.writeText(link.value);
+            showToast('success', 'Referral link copied!');
+        }
+
+        // ===== Danger Zone Functions =====
+        function exportData() {
+            const data = {
+                profile: window.NovamoProfile?.manager?.profile || {},
+                exportDate: new Date().toISOString(),
+                platform: 'Novamo'
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `novamo-export-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('success', 'Data exported successfully!');
+        }
+
+        function confirmDeleteAccount() {
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function deleteAccount() {
+            const confirm = document.getElementById('delete-confirm').value;
+            if (confirm !== 'DELETE') {
+                showToast('error', 'Please type DELETE to confirm');
+                return;
+            }
+            // Clear all data
+            localStorage.clear();
+            showToast('success', 'Account deleted. Redirecting...');
+            setTimeout(() => window.location.href = 'index.html', 2000);
+        }
+
+        // ===== Toast Notification =====
+        function showToast(type, message) {
+            // Remove existing toast
+            document.querySelector('.settings-toast')?.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `settings-toast ${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== Initialize Page =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize profile form
+            if (window.NovamoProfile) {
+                window.NovamoProfile.init();
+                window.NovamoProfile.update();
+            }
+            
+            // Initialize referral link
+            initReferralLink();
+            
+            // Load notification preferences
+            const profile = window.NovamoProfile?.manager?.profile;
+            if (profile?.notifications) {
+                Object.entries(profile.notifications).forEach(([key, value]) => {
+                    const toggle = document.querySelector(`[data-pref="${key}"]`);
+                    if (toggle) toggle.checked = value;
+                });
+            }
+            
+            // Save notification changes
+            document.querySelectorAll('[data-pref]').forEach(toggle => {
+                toggle.addEventListener('change', () => {
+                    const key = toggle.dataset.pref;
+                    if (window.NovamoProfile?.manager) {
+                        const notifications = { ...window.NovamoProfile.manager.profile.notifications, [key]: toggle.checked };
+                        window.NovamoProfile.manager.updateNested('notifications', { [key]: toggle.checked });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <style>
+        /* Toast Styles */
+        .settings-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            z-index: 10000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .settings-toast.show { transform: translateY(0); opacity: 1; }
+        .settings-toast.success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .settings-toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .settings-toast.info { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; }
+        .toast-icon { font-size: 1.25rem; }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .modal-header h3 { margin: 0; font-size: 1.125rem; }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            line-height: 1;
+        }
+        .modal-close:hover { color: var(--text-primary); }
+        .modal-body { padding: 1.5rem; }
+        .modal-footer {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+        }
+        .btn-danger:hover { opacity: 0.9; }
+    </style>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>

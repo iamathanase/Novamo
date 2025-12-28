@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Novamo</title>
+    <meta name="description" content="Track your affiliate performance">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" href="images/Novamo.png">
+    <link rel="apple-touch-icon" href="images/Novamo.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container { position: relative; height: 300px; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        
+        <aside class="dashboard-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo">
+                    <div class="logo-icon">
+                        <img src="images/Novamo.png" alt="Novamo">
+                    </div>
+                    <span class="logo-text">Novamo</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Main</div>
+                    <a href="dashboard.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/></svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-programs.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>
+                        Programs
+                    </a>
+                    <a href="dashboard-links.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/></svg>
+                        My Links
+                    </a>
+                    <a href="dashboard-analytics.html" class="sidebar-link active">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        Analytics
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Earnings</div>
+                    <a href="dashboard-wallet.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg>
+                        Wallet
+                    </a>
+                    <a href="dashboard-payouts.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/></svg>
+                        Payouts
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Learn</div>
+                    <a href="dashboard-academy.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg>
+                        Academy
+                    </a>
+                    <a href="dashboard-community.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/></svg>
+                        Community
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-title">Progress</div>
+                    <a href="dashboard-achievements.html" class="sidebar-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        Achievements
+                        <span class="sidebar-link-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🔥22</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="dashboard-settings.html" class="sidebar-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+                    Settings
+                </a>
+                <a href="index.html" class="sidebar-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
+                    Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="dashboard-header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                    <div class="dashboard-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" placeholder="Search analytics...">
+                    </div>
+                </div>
+                <div class="dashboard-header-right">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <div class="notification-wrapper">
+                        <button class="header-icon-btn" id="notificationBtn" aria-label="Notifications">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notification-header"><h4>Notifications</h4><button class="mark-all-read">Mark all read</button></div>
+                            <div class="notification-list">
+                                <div class="notification-item unread"><div class="notification-icon success"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New commission earned!</strong> You earned $45.00 from TechGear Store</p><span class="notification-time">2 minutes ago</span></div></div>
+                                <div class="notification-item unread"><div class="notification-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="notification-content"><p class="notification-text"><strong>New referral!</strong> Someone signed up using your link</p><span class="notification-time">1 hour ago</span></div></div>
+                                <div class="notification-item"><div class="notification-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="notification-content"><p class="notification-text"><strong>Achievement unlocked!</strong> You reached Gold level</p><span class="notification-time">Yesterday</span></div></div>
+                            </div>
+                            <div class="notification-footer"><a href="dashboard-settings.html">View all notifications</a></div>
+                        </div>
+                    </div>
+                    <div class="user-menu">
+                        <div class="user-avatar">AA</div>
+                        <div class="user-info">
+                            <div class="user-name">Athanase Abayo</div>
+                            <div class="user-role">Diamond Admin</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <div class="programs-header">
+                    <div>
+                        <h1 class="dashboard-title">Analytics</h1>
+                        <p class="dashboard-subtitle">Track your performance and optimize your strategy</p>
+                    </div>
+                    <div class="programs-filters">
+                        <button class="filter-btn active" data-filter="7">7 Days</button>
+                        <button class="filter-btn" data-filter="30">30 Days</button>
+                        <button class="filter-btn" data-filter="90">90 Days</button>
+                        <button class="filter-btn" data-filter="all">All Time</button>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-cards" style="margin-bottom: 2rem;">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">+18%</span>
+                        </div>
+                        <div class="stat-card-value">12,847</div>
+                        <div class="stat-card-label">Total Clicks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon accent">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">+32%</span>
+                        </div>
+                        <div class="stat-card-value">284</div>
+                        <div class="stat-card-label">Conversions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon gold">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">+5%</span>
+                        </div>
+                        <div class="stat-card-value">2.21%</div>
+                        <div class="stat-card-label">Conversion Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <span class="stat-card-trend up">+24%</span>
+                        </div>
+                        <div class="stat-card-value">$15.08</div>
+                        <div class="stat-card-label">Avg. Earnings/Conv.</div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">Clicks & Conversions</h2>
+                        </div>
+                        <div class="dashboard-card-body">
+                            <div class="chart-container">
+                                <canvas id="clicksChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">Earnings Breakdown</h2>
+                        </div>
+                        <div class="dashboard-card-body">
+                            <div class="chart-container">
+                                <canvas id="earningsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Traffic Sources & Top Links -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">Traffic Sources</h2>
+                        </div>
+                        <div class="dashboard-card-body">
+                            <div class="traffic-sources">
+                                <div class="traffic-item">
+                                    <div class="traffic-info">
+                                        <span class="traffic-name">Direct</span>
+                                        <span class="traffic-percent">42%</span>
+                                    </div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 42%; background: var(--primary);"></div></div>
+                                </div>
+                                <div class="traffic-item">
+                                    <div class="traffic-info">
+                                        <span class="traffic-name">Social Media</span>
+                                        <span class="traffic-percent">28%</span>
+                                    </div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 28%; background: #3b82f6;"></div></div>
+                                </div>
+                                <div class="traffic-item">
+                                    <div class="traffic-info">
+                                        <span class="traffic-name">Search Engines</span>
+                                        <span class="traffic-percent">18%</span>
+                                    </div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 18%; background: var(--accent);"></div></div>
+                                </div>
+                                <div class="traffic-item">
+                                    <div class="traffic-info">
+                                        <span class="traffic-name">Email</span>
+                                        <span class="traffic-percent">8%</span>
+                                    </div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 8%; background: var(--gold);"></div></div>
+                                </div>
+                                <div class="traffic-item">
+                                    <div class="traffic-info">
+                                        <span class="traffic-name">Other</span>
+                                        <span class="traffic-percent">4%</span>
+                                    </div>
+                                    <div class="progress-bar"><div class="progress-fill" style="width: 4%; background: var(--muted-foreground);"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h2 class="dashboard-card-title">Top Performing Links</h2>
+                            <a href="dashboard-links.html" class="dashboard-card-action">View All →</a>
+                        </div>
+                        <div class="dashboard-card-body">
+                            <div class="programs-list">
+                                <div class="program-item">
+                                    <div class="program-logo">AM</div>
+                                    <div class="program-info">
+                                        <div class="program-name">Amazon Holiday Deals</div>
+                                        <div class="program-category">3,245 clicks • 89 conv.</div>
+                                    </div>
+                                    <div class="program-commission">
+                                        <div class="program-rate">$1,245</div>
+                                        <div class="program-type">2.74% CVR</div>
+                                    </div>
+                                </div>
+                                <div class="program-item">
+                                    <div class="program-logo">JM</div>
+                                    <div class="program-info">
+                                        <div class="program-name">Jumia Tech Sale</div>
+                                        <div class="program-category">2,156 clicks • 67 conv.</div>
+                                    </div>
+                                    <div class="program-commission">
+                                        <div class="program-rate">$892</div>
+                                        <div class="program-type">3.11% CVR</div>
+                                    </div>
+                                </div>
+                                <div class="program-item">
+                                    <div class="program-logo">HB</div>
+                                    <div class="program-info">
+                                        <div class="program-name">Hostinger Web Hosting</div>
+                                        <div class="program-category">1,892 clicks • 52 conv.</div>
+                                    </div>
+                                    <div class="program-commission">
+                                        <div class="program-rate">$650</div>
+                                        <div class="program-type">2.75% CVR</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/engagement.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        sidebarToggle.addEventListener('click', () => { sidebar.classList.toggle('active'); sidebarOverlay.classList.toggle('active'); });
+        sidebarOverlay.addEventListener('click', () => { sidebar.classList.remove('active'); sidebarOverlay.classList.remove('active'); });
+        
+        // Notification dropdown
+        const notificationBtn = document.getElementById('notificationBtn');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+        if (notificationBtn && notificationDropdown) {
+            notificationBtn.addEventListener('click', (e) => { e.stopPropagation(); notificationDropdown.classList.toggle('active'); });
+            document.addEventListener('click', (e) => { if (!notificationDropdown.contains(e.target) && !notificationBtn.contains(e.target)) { notificationDropdown.classList.remove('active'); } });
+            const markAllBtn = notificationDropdown.querySelector('.mark-all-read');
+            if (markAllBtn) { markAllBtn.addEventListener('click', () => { notificationDropdown.querySelectorAll('.notification-item.unread').forEach(item => { item.classList.remove('unread'); }); const dot = notificationBtn.querySelector('.notification-dot'); if (dot) dot.style.display = 'none'; }); }
+        }
+        
+        // Analytics Time Period Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const statCards = document.querySelectorAll('.stat-card');
+        
+        // Sample data for different time periods
+        const analyticsData = {
+            '7': {
+                clicks: { value: '12,847', trend: '+18%' },
+                conversions: { value: '284', trend: '+32%' },
+                rate: { value: '2.21%', trend: '+5%' },
+                avgEarnings: { value: '$15.08', trend: '+24%' }
+            },
+            '30': {
+                clicks: { value: '48,392', trend: '+22%' },
+                conversions: { value: '1,156', trend: '+28%' },
+                rate: { value: '2.39%', trend: '+8%' },
+                avgEarnings: { value: '$16.42', trend: '+15%' }
+            },
+            '90': {
+                clicks: { value: '142,567', trend: '+35%' },
+                conversions: { value: '3,428', trend: '+41%' },
+                rate: { value: '2.40%', trend: '+12%' },
+                avgEarnings: { value: '$15.89', trend: '+18%' }
+            },
+            'all': {
+                clicks: { value: '567,234', trend: '+156%' },
+                conversions: { value: '12,847', trend: '+189%' },
+                rate: { value: '2.26%', trend: '+45%' },
+                avgEarnings: { value: '$14.52', trend: '+67%' }
+            }
+        };
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const period = btn.getAttribute('data-filter');
+                const data = analyticsData[period];
+                
+                // Update stat cards with animation
+                const values = document.querySelectorAll('.stat-card-value');
+                const trends = document.querySelectorAll('.stat-card-trend');
+                
+                if (values[0]) { values[0].textContent = data.clicks.value; }
+                if (values[1]) { values[1].textContent = data.conversions.value; }
+                if (values[2]) { values[2].textContent = data.rate.value; }
+                if (values[3]) { values[3].textContent = data.avgEarnings.value; }
+                
+                if (trends[0]) { trends[0].textContent = data.clicks.trend; }
+                if (trends[1]) { trends[1].textContent = data.conversions.trend; }
+                if (trends[2]) { trends[2].textContent = data.rate.trend; }
+                if (trends[3]) { trends[3].textContent = data.avgEarnings.trend; }
+                
+                // Add animation effect
+                statCards.forEach(card => {
+                    card.style.transform = 'scale(0.98)';
+                    card.style.opacity = '0.7';
+                    setTimeout(() => {
+                        card.style.transform = 'scale(1)';
+                        card.style.opacity = '1';
+                    }, 150);
+                });
+            });
+        });
+
+        // Chart.js Configuration
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const textColor = isDark ? '#a1a1aa' : '#71717a';
+        const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
+
+        // Clicks & Conversions Chart
+        const clicksCtx = document.getElementById('clicksChart').getContext('2d');
+        new Chart(clicksCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Clicks',
+                    data: [1520, 1890, 2100, 1780, 2340, 2890, 2327],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#3b82f6',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    yAxisID: 'y'
+                }, {
+                    label: 'Conversions',
+                    data: [32, 45, 52, 38, 58, 72, 67],
+                    borderColor: '#22c55e',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#22c55e',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { 
+                        display: true,
+                        position: 'top',
+                        labels: { color: textColor, usePointStyle: true, padding: 20 }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: { color: gridColor },
+                        ticks: { color: textColor }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: { color: textColor }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: textColor }
+                    }
+                }
+            }
+        });
+
+        // Earnings Breakdown Chart (Doughnut)
+        const earningsCtx = document.getElementById('earningsChart').getContext('2d');
+        new Chart(earningsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Amazon', 'Jumia', 'Hostinger', 'Canva', 'Others'],
+                datasets: [{
+                    data: [1245, 892, 650, 425, 573],
+                    backgroundColor: [
+                        '#8b5cf6',
+                        '#3b82f6',
+                        '#22c55e',
+                        '#f59e0b',
+                        '#6b7280'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'right',
+                        labels: { color: textColor, usePointStyle: true, padding: 15 }
+                    }
+                }
+            }
+        });
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/live-feed.js"></script>
+    <script src="js/fab.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/haptics.js"></script>
+    <script src="js/particles-3d.js"></script>
+    <script src="js/ai-insights.js"></script>
+    <script src="js/push-notifications.js"></script>
+    <script src="js/biometric.js"></script>
+    <script src="js/ar.js"></script>
+    <script src="js/video-tutorials.js"></script>
+    <script src="js/collaboration.js"></script>
+    <script src="js/buttons.js"></script>
+</body>
+</html>
