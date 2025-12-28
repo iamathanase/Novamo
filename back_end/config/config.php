@@ -18,9 +18,9 @@ date_default_timezone_set('UTC');
 
 // Application settings
 define('APP_NAME', 'Novamo');
-define('APP_URL', 'http://localhost/novamo');
+define('APP_URL', 'https://novamo.wuaze.com');
 define('APP_VERSION', '2.0.0');
-define('API_URL', APP_URL . '/back_end/api');
+define('API_URL', APP_URL . '/api');
 
 // Security settings
 define('HASH_COST', 12);

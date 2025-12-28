@@ -1,10 +1,10 @@
 -- Novamo Database Schema
 -- Global Affiliate Marketing Platform
 -- MySQL Database
+-- For InfinityFree: if0_40781703_novamo_db
 
--- Create database
-CREATE DATABASE IF NOT EXISTS novamo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE novamo_db;
+-- Note: Database already created on InfinityFree
+-- USE if0_40781703_novamo_db;
 
 -- Users table
 CREATE TABLE IF NOT EXISTS users (

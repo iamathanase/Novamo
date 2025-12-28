@@ -179,7 +179,7 @@
         // Handle Google response
         async handleGoogleResponse(response) {
             try {
-                const result = await fetch('/back_end/api/auth/google.php', {
+                const result = await fetch('https://novamo.wuaze.com/api/auth.php?action=google_oauth', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ credential: response.credential })

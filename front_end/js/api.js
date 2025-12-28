@@ -6,7 +6,8 @@
 (function() {
     'use strict';
 
-    const API_BASE_URL = '/back_end/api';
+    // Backend API URL - InfinityFree hosting
+    const API_BASE_URL = 'https://novamo.wuaze.com/api';
     
     // =====================================================
     // API CLIENT CLASS

@@ -103,7 +103,7 @@
         // Verify TOTP code
         async verifyCode(code) {
             try {
-                const response = await fetch('/back_end/api/auth/2fa/verify.php', {
+                const response = await fetch('https://novamo.wuaze.com/api/auth.php?action=verify_2fa', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -120,7 +120,7 @@
         // Enable 2FA
         async enable() {
             try {
-                const response = await fetch('/back_end/api/auth/2fa/enable.php', {
+                const response = await fetch('https://novamo.wuaze.com/api/auth.php?action=enable_2fa', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -137,7 +137,7 @@
         // Disable 2FA
         async disable(code) {
             try {
-                const response = await fetch('/back_end/api/auth/2fa/disable.php', {
+                const response = await fetch('https://novamo.wuaze.com/api/auth.php?action=disable_2fa', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

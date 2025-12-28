@@ -4,11 +4,11 @@
  * Novamo - Global Affiliate Marketing Platform
  */
 
-// Database credentials
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'novamo_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database credentials - InfinityFree
+define('DB_HOST', 'sql109.infinityfree.com');
+define('DB_NAME', 'if0_40781703_novamo_db');
+define('DB_USER', 'if0_40781703');
+define('DB_PASS', 'os7j4lge6abHx0');
 define('DB_CHARSET', 'utf8mb4');
 
 // Create database connection
